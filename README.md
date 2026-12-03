@@ -1,4 +1,4 @@
-# GeneralUpdate.Tools
+﻿# GeneralUpdate.Tools
 
 Cross-platform desktop packaging tool built with **Avalonia 12 + Semi Theme** for the [GeneralUpdate](https://github.com/GeneralLibrary/GeneralUpdate) ecosystem. Generates incremental update patches, extension packages, and OSS configurations.
 
@@ -9,7 +9,8 @@ Cross-platform desktop packaging tool built with **Avalonia 12 + Semi Theme** fo
 ## Features
 
 ### 📦 Patch Package
-Select two directories (old vs new), generate a BSDiff40 differential patch package (`.zip`) with one click. Ready for direct consumption by the GeneralUpdate client.
+Select two directories (old vs new), generate a BSDiff40 differential patch package with one click. Ready for direct consumption by the GeneralUpdate client (v11+).
+- **Archive format**: any GeneralZip writable format (zip/7z/tar/tar.gz/tar.bz2/gz/bz2/xz/zst/lz4/br/cpio); passwords supported for zip (WinZip AES-256) / 7z
 - 6 manual-input fields, no auto-detection
 - Auto-identifies added / modified / deleted files
 - Output includes `*.patch` files + `delete_files.json`
@@ -19,6 +20,8 @@ Package extension projects as `{Name}_{Version}.zip` with embedded `manifest.jso
 
 ### ⚙️ OSS Config
 Manage OSS update manifests — compute SHA256 hashes, batch export JSON configurations.
+Each record supports the archive `Format` field and an optional `Password` (plain, developer-managed;
+zip/7z only), consumed by GeneralUpdate.Core 11+ `OssVersionRecord`.
 
 ## i18n & Theme
 

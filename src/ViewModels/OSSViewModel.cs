@@ -1,5 +1,6 @@
-using System;
+﻿using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.IO;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -61,7 +62,7 @@ public partial class OSSViewModel : ViewModelBase
         Configs.Add(new()
         {
             PacketName = Current.PacketName, Hash = Current.Hash, Version = Current.Version, Url = Current.Url,
-            ReleaseDate = Current.ReleaseDate
+            ReleaseDate = Current.ReleaseDate, Format = Current.Format, Password = Current.Password
         });
         Status = _loc["OSS.Added"];
     }
@@ -95,7 +96,12 @@ public partial class OSSViewModel : ViewModelBase
                 async progress =>
                 {
                     progress.Report($"[{DateTime.Now:HH:mm:ss}] Exporting {Configs.Count} entries...");
-                    await File.WriteAllTextAsync(file.Path.LocalPath, JsonConvert.SerializeObject(Configs, Formatting.Indented),
+                    await File.WriteAllTextAsync(file.Path.LocalPath, JsonConvert.SerializeObject(
+                Configs.Select(c => new
+                {
+                    c.PacketName, c.Hash, c.Version, c.Url, c.ReleaseDate, c.Format,
+                    Password = string.IsNullOrEmpty(c.Password) ? null : c.Password
+                }), Formatting.Indented, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }),
                         System.Text.Encoding.UTF8);
                     progress.Report($"[{DateTime.Now:HH:mm:ss}] {_loc.T("OSS.Exported", Configs.Count)}");
                 },

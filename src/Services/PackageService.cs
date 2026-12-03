@@ -4,18 +4,24 @@ using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using GeneralUpdate.Core.Compress;
+using GeneralUpdate.Core.Configuration;
 using Newtonsoft.Json;
 
 namespace GeneralUpdate.Tools.Services;
 
 public class PackageService
 {
-    public async Task CompressDirectoryAsync(string sourceDir, string outputPath)
+    /// <summary>
+    /// 压缩目录为更新包。基于 GeneralUpdate.Core 的 CompressProvider（GeneralZip 全格式）；
+    /// 密码仅对支持加密写入的格式（zip/7z）生效，其它格式自动跳过。
+    /// </summary>
+    public async Task CompressDirectoryAsync(string sourceDir, string outputPath, string formatExtension = ".zip", string? password = null)
     {
         await Task.Run(() =>
         {
-            if (File.Exists(outputPath)) File.Delete(outputPath);
-            ZipFile.CreateFromDirectory(sourceDir, outputPath, CompressionLevel.Optimal, false);
+            var format = FormatExtensions.FromExtension(formatExtension, Format.Zip);
+            CompressProvider.Compress(format, sourceDir, outputPath, false, System.Text.Encoding.UTF8, password);
         });
     }
 

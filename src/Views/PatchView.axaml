@@ -1,7 +1,8 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:GeneralUpdate.Tools.ViewModels"
              xmlns:svc="using:GeneralUpdate.Tools.Services"
+             xmlns:models="using:GeneralUpdate.Tools.Models"
              x:Class="GeneralUpdate.Tools.Views.PatchView"
              x:DataType="vm:PatchViewModel">
     <ScrollViewer>
@@ -51,6 +52,24 @@
                                  IsReadOnly="True" Margin="8,0,16,0"/>
                         <Button Grid.Column="2" Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.Select]}"
                                 Command="{Binding SelectOutCommand}" MinWidth="70"/>
+                    </Grid>
+
+                    <!-- Archive format -->
+                    <Grid ColumnDefinitions="Auto,Auto,Auto,*">
+                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.Format]}" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Column="1" ItemsSource="{x:Static models:PatchConfigModel.WritableFormats}"
+                                  SelectedItem="{Binding Config.Format}" MinWidth="110" Margin="8,0,16,0"/>
+                        <TextBlock Grid.Column="2" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.Password]}"
+                                   VerticalAlignment="Center"
+                                   ToolTip.Tip="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.PasswordTip]}"/>
+                        <TextBox Grid.Column="3" Text="{Binding Config.Password}" PasswordChar="●"
+                                 IsEnabled="{Binding Config.SupportsPassword}" Margin="8,0"
+                                 Watermark="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.PasswordTip]}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.PasswordConfirm]}" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1" Text="{Binding Config.PasswordConfirm}" PasswordChar="●"
+                                 IsEnabled="{Binding Config.SupportsPassword}" Margin="8,0"/>
                     </Grid>
 
                     <!-- Encryption scan toggle -->

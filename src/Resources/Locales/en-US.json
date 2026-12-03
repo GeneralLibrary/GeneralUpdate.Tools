@@ -1,4 +1,4 @@
-{
+﻿{
   "App.Title": "GeneralUpdate Tools",
   "Nav.Patch": "Patch",
   "Nav.Extension": "Extension",
@@ -25,6 +25,11 @@
   "Patch.Comparing": "Comparing directories + generating patches...",
   "Patch.PatchDone": "Patch generation complete",
   "Patch.Packing": "Packing: {0}",
+  "Patch.Format": "Format",
+  "Patch.Password": "Archive password",
+  "Patch.PasswordConfirm": "Confirm password",
+  "Patch.PasswordMismatch": "The two archive passwords do not match",
+  "Patch.PasswordTip": "Only zip/7z support encryption; the password is only visible while packaging — keep it safe",
   "Patch.Success": "Success: {0} ({1:F1} KB)",
   "Patch.Failed": "Failed: {0}",
   "Patch.Error": "Error: {0}",
@@ -78,6 +83,8 @@
   "OSS.Url": "URL",
   "OSS.SHA256": "SHA256",
   "OSS.ComputeHash": "Compute",
+  "OSS.Format": "Format",
+  "OSS.PasswordWatermark": "Archive password (optional, zip/7z only)",
   "OSS.AddToList": "Add to List",
   "OSS.ConfigList": "Config List",
   "OSS.Clear": "Clear",

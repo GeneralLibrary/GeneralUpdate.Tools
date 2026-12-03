@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -111,6 +111,21 @@ public partial class PatchViewModel : ViewModelBase
             return;
         }
 
+        // 密码二次确认：不一致时阻断，避免打错密码导致包无法解压。
+        if (Config is { Password.Length: > 0 }
+            && !string.Equals(Config.Password, Config.PasswordConfirm, StringComparison.Ordinal))
+        {
+            await DialogHelper.ShowInfoAsync(_loc["Result.ValidationTitle"], _loc["Patch.PasswordMismatch"]);
+            return;
+        }
+
+        // 不支持加密的格式上忽略密码（与 CompressProvider 的能力跳过保持一致）。
+        if (!Config.SupportsPassword)
+        {
+            Config.Password = "";
+            Config.PasswordConfirm = "";
+        }
+
         _config.EncryptionScanEnabled = Config.EnableEncryptionCheck;
         ConfigService.SafeFireAndForgetSave(ConfigServiceSingleton.Instance);
 
@@ -173,9 +188,10 @@ public partial class PatchViewModel : ViewModelBase
                     var name = string.IsNullOrWhiteSpace(Config.PackageName)
                         ? $"patch_{DateTime.Now:yyyyMMddHHmmss}"
                         : Config.PackageName;
-                    var zip = Path.Combine(outDir, $"{name}.zip");
+                    var zip = Path.Combine(outDir, $"{name}{Config.Format}");
                     L(_loc.T("Patch.Packing", Path.GetFileName(zip)));
-                    await _pkg.CompressDirectoryAsync(tmp, zip);
+                    await _pkg.CompressDirectoryAsync(tmp, zip, Config.Format,
+                        string.IsNullOrWhiteSpace(Config.Password) ? null : Config.Password);
                     Directory.Delete(tmp, true);
                     L(_loc.T("Patch.Success", Path.GetFileName(zip), new FileInfo(zip).Length / 1024.0));
 
