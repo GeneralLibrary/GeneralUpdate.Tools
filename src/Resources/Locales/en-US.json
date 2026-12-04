@@ -1,4 +1,4 @@
-﻿{
+{
   "App.Title": "GeneralUpdate Tools",
   "Nav.Patch": "Patch",
   "Nav.Extension": "Extension",
@@ -29,7 +29,8 @@
   "Patch.Password": "Archive password",
   "Patch.PasswordConfirm": "Confirm password",
   "Patch.PasswordMismatch": "The two archive passwords do not match",
-  "Patch.PasswordTip": "Only zip/7z support encryption; the password is only visible while packaging — keep it safe",
+  "Patch.PasswordTip": "Only zip/7z support encryption; the password is not saved and is sent to the server over HTTPS when auto-upload is on",
+  "Patch.EncryptedUploadRequiresHttps": "An archive password is set, and it can only be submitted over HTTPS when auto-uploading. Use an https:// upload server address, or turn off auto-upload.",
   "Patch.Success": "Success: {0} ({1:F1} KB)",
   "Patch.Failed": "Failed: {0}",
   "Patch.Error": "Error: {0}",

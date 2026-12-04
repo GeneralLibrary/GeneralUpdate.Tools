@@ -1,4 +1,4 @@
-﻿{
+{
   "App.Title": "GeneralUpdate Tools",
   "Nav.Patch": "补丁包",
   "Nav.Extension": "扩展包",
@@ -29,7 +29,8 @@
   "Patch.Password": "压缩包密码",
   "Patch.PasswordConfirm": "确认密码",
   "Patch.PasswordMismatch": "两次输入的压缩包密码不一致",
-  "Patch.PasswordTip": "仅 zip/7z 支持加密；密码仅打包时可见，请妥善保管",
+  "Patch.PasswordTip": "仅 zip/7z 支持加密；密码不会被保存，开启自动上传时经 HTTPS 提交给服务器",
+  "Patch.EncryptedUploadRequiresHttps": "已设置压缩包密码，密码只能经 HTTPS 随自动上传提交。请将上传服务器地址改为 https://，或关闭自动上传。",
   "Patch.Success": "成功: {0} ({1:F1} KB)",
   "Patch.Failed": "失败: {0}",
   "Patch.Error": "错误: {0}",

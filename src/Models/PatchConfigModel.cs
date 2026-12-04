@@ -14,7 +14,10 @@ public partial class PatchConfigModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(SupportsPassword))]
     private string _format = ".zip";
 
-    /// <summary>可选可写格式列表（GeneralZip；rar/iso/cab 只读不提供打包）。</summary>
+    /// <summary>
+    /// 全部可写格式（GeneralZip；rar/iso/cab 只读不提供打包）。
+    /// OSS 记录描述的是已有归档，单文件归档也在其中，故使用此全集。
+    /// </summary>
     public static readonly string[] WritableFormats =
     [
         ".zip", ".7z", ".tar", ".tar.gz", ".tar.bz2", ".gz",
@@ -22,8 +25,17 @@ public partial class PatchConfigModel : ObservableObject
     ];
 
     /// <summary>
+    /// 补丁打包可选格式。补丁源始终是目录，而单文件编解码（gz/bz2/xz/zst/lz4/br）
+    /// 整包只有一个条目，写入第二个条目即抛 NotSupportedException，故不提供。
+    /// </summary>
+    public static readonly string[] DirectoryFormats =
+    [
+        ".zip", ".7z", ".tar", ".tar.gz", ".tar.bz2", ".cpio"
+    ];
+
+    /// <summary>
     /// 压缩包密码（明文，仅本地内存用于打包；随上传经 HTTPS 提交后服务端加密落库）。
-    /// 仅 zip/7z 生效；为空表示不加密。
+    /// 仅 zip/7z 生效；长度为 0 表示不加密，任何非空密码（含纯空白）都原样使用。
     /// </summary>
     [ObservableProperty] private string _password = "";
 

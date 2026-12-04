@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -111,6 +111,14 @@ public partial class PatchViewModel : ViewModelBase
             return;
         }
 
+        // 不支持加密的格式上忽略并清空密码（与 CompressProvider 的能力跳过保持一致）。
+        // 必须先于二次确认校验：否则在 zip/7z 下输错的密码，切到其它格式后仍会阻断构建。
+        if (!Config.SupportsPassword)
+        {
+            Config.Password = "";
+            Config.PasswordConfirm = "";
+        }
+
         // 密码二次确认：不一致时阻断，避免打错密码导致包无法解压。
         if (Config is { Password.Length: > 0 }
             && !string.Equals(Config.Password, Config.PasswordConfirm, StringComparison.Ordinal))
@@ -119,11 +127,16 @@ public partial class PatchViewModel : ViewModelBase
             return;
         }
 
-        // 不支持加密的格式上忽略密码（与 CompressProvider 的能力跳过保持一致）。
-        if (!Config.SupportsPassword)
+        // 任何非空密码（含纯空白）都原样使用：CompressProvider 以密码是否为 null/空串决定是否加密，
+        // 这里若把空白当成“未设密码”，会在用户设了密码的情况下静默产出未加密包。
+        var password = Config.Password.Length == 0 ? null : Config.Password;
+
+        // 加密包的密码要以明文表单字段随自动上传提交，只允许走 HTTPS；放在打包前校验，
+        // 避免打完包才发现无法上传。
+        if (AutoUploadEnabled && password != null && !IsHttpsUrl(_config.UploadServerUrl))
         {
-            Config.Password = "";
-            Config.PasswordConfirm = "";
+            await DialogHelper.ShowInfoAsync(_loc["Result.ValidationTitle"], _loc["Patch.EncryptedUploadRequiresHttps"]);
+            return;
         }
 
         _config.EncryptionScanEnabled = Config.EnableEncryptionCheck;
@@ -190,8 +203,7 @@ public partial class PatchViewModel : ViewModelBase
                         : Config.PackageName;
                     var zip = Path.Combine(outDir, $"{name}{Config.Format}");
                     L(_loc.T("Patch.Packing", Path.GetFileName(zip)));
-                    await _pkg.CompressDirectoryAsync(tmp, zip, Config.Format,
-                        string.IsNullOrWhiteSpace(Config.Password) ? null : Config.Password);
+                    await _pkg.CompressDirectoryAsync(tmp, zip, Config.Format, password);
                     Directory.Delete(tmp, true);
                     L(_loc.T("Patch.Success", Path.GetFileName(zip), new FileInfo(zip).Length / 1024.0));
 
@@ -209,7 +221,12 @@ public partial class PatchViewModel : ViewModelBase
                             AutoUploadEnabled = true
                         };
                         var uploadSvc = new HttpUploadService();
-                        var result = await uploadSvc.UploadAsync(zip, uploadConfig);
+                        // 加密包：解压密码以 Password 表单字段随文件提交（服务端加密落库后下发给客户端）。
+                        // 只传文件的话服务端拿不到密码，依赖服务端下发密码的客户端将无法解压更新包。
+                        var result = password == null
+                            ? await uploadSvc.UploadAsync(zip, uploadConfig)
+                            : await uploadSvc.UploadAsync(zip, uploadConfig,
+                                new Dictionary<string, string> { ["Password"] = password });
                         if (result.Success)
                             L(_loc["Upload.Success"]);
                         else
@@ -230,6 +247,9 @@ public partial class PatchViewModel : ViewModelBase
         var line = $"[{DateTime.Now:HH:mm:ss}] {m}";
         _opProgress?.Report(line);
     }
+
+    private static bool IsHttpsUrl(string url)
+        => Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps;
 
     // ── Encryption scan dialog ──────────────────────────────
 

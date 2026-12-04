@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:GeneralUpdate.Tools.ViewModels"
              xmlns:svc="using:GeneralUpdate.Tools.Services"
@@ -57,14 +57,14 @@
                     <!-- Archive format -->
                     <Grid ColumnDefinitions="Auto,Auto,Auto,*">
                         <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.Format]}" VerticalAlignment="Center"/>
-                        <ComboBox Grid.Column="1" ItemsSource="{x:Static models:PatchConfigModel.WritableFormats}"
+                        <ComboBox Grid.Column="1" ItemsSource="{x:Static models:PatchConfigModel.DirectoryFormats}"
                                   SelectedItem="{Binding Config.Format}" MinWidth="110" Margin="8,0,16,0"/>
                         <TextBlock Grid.Column="2" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.Password]}"
                                    VerticalAlignment="Center"
                                    ToolTip.Tip="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.PasswordTip]}"/>
                         <TextBox Grid.Column="3" Text="{Binding Config.Password}" PasswordChar="●"
                                  IsEnabled="{Binding Config.SupportsPassword}" Margin="8,0"
-                                 Watermark="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.PasswordTip]}"/>
+                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.PasswordTip]}"/>
                     </Grid>
                     <Grid ColumnDefinitions="Auto,*">
                         <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.PasswordConfirm]}" VerticalAlignment="Center"/>
