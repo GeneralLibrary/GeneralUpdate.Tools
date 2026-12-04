@@ -29,6 +29,13 @@
                         <TextBox Grid.Column="1" Text="{Binding Current.Hash}" IsReadOnly="True" Margin="8,0"/>
                         <Button Grid.Column="2" Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[OSS.ComputeHash]}" Command="{Binding ComputeHashCommand}" MinWidth="60"/>
                     </Grid>
+                    <Grid ColumnDefinitions="Auto,Auto,*">
+                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[OSS.Format]}" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Column="1" ItemsSource="{x:Static m:PatchConfigModel.WritableFormats}"
+                                  SelectedItem="{Binding Current.Format}" MinWidth="110" Margin="8,0,16,0"/>
+                        <TextBox Grid.Column="2" Text="{Binding Current.Password}" PasswordChar="●" Margin="0"
+                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[OSS.PasswordWatermark]}"/>
+                    </Grid>
                     <Button Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[OSS.AddToList]}"
                             Command="{Binding AppendCommand}" Height="34" HorizontalAlignment="Stretch"/>
                 </StackPanel>
