@@ -62,7 +62,6 @@ public sealed class AppLanguageManager : LanguageManager
     public IObservable<string?> Nav_Patch         => GetObservable("Nav.Patch");
     public IObservable<string?> Nav_Extension     => GetObservable("Nav.Extension");
     public IObservable<string?> Nav_OSS           => GetObservable("Nav.OSS");
-    public IObservable<string?> Nav_Simulate      => GetObservable("Nav.Simulate");
     public IObservable<string?> Nav_Config        => GetObservable("Nav.Config");
     public IObservable<string?> Nav_Settings      => GetObservable("Nav.Settings");
     public IObservable<string?> Patch_Title       => GetObservable("Patch.Title");
@@ -85,7 +84,6 @@ public sealed class AppLanguageManager : LanguageManager
         public static LinguaKey Nav_Patch         => new("Nav.Patch", Instance);
         public static LinguaKey Nav_Extension     => new("Nav.Extension", Instance);
         public static LinguaKey Nav_OSS           => new("Nav.OSS", Instance);
-        public static LinguaKey Nav_Simulate      => new("Nav.Simulate", Instance);
         public static LinguaKey Nav_Config        => new("Nav.Config", Instance);
         public static LinguaKey Nav_Settings      => new("Nav.Settings", Instance);
         public static LinguaKey Patch_Title       => new("Patch.Title", Instance);
@@ -97,7 +95,6 @@ public sealed class AppLanguageManager : LanguageManager
         public static LinguaKey Patch_Select      => new("Patch.Select", Instance);
         public static LinguaKey Ext_Title         => new("Ext.Title", Instance);
         public static LinguaKey OSS_Title         => new("OSS.Title", Instance);
-        public static LinguaKey Sim_Title         => new("Sim.Title", Instance);
         public static LinguaKey Config_Title      => new("Config.Title", Instance);
         public static LinguaKey Settings_UploadSection => new("Settings.UploadSection", Instance);
         public static LinguaKey Settings_Save     => new("Settings.Save", Instance);

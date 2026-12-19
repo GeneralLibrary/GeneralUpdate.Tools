@@ -127,26 +127,6 @@
             </Border>
 
             <!-- ═══════════════════════════════════════════════ -->
-            <!-- Simulation Settings                             -->
-            <!-- ═══════════════════════════════════════════════ -->
-            <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="8" Padding="20">
-                <StackPanel Spacing="12">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.SimSection]}"
-                               FontSize="15" FontWeight="SemiBold"/>
-
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.SimPort]}"
-                                   FontSize="12"/>
-                        <TextBox Text="{Binding SimulationPort}" Width="120" HorizontalAlignment="Left"/>
-                    </StackPanel>
-
-                    <CheckBox IsChecked="{Binding SimulationRequireAuth}"
-                              Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.SimRequireAuth]}"/>
-                </StackPanel>
-            </Border>
-
-            <!-- ═══════════════════════════════════════════════ -->
             <!-- Feature Switches                                -->
             <!-- ═══════════════════════════════════════════════ -->
             <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"

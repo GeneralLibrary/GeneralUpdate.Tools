@@ -3,7 +3,7 @@ using System;
 namespace GeneralUpdate.Tools.Configuration;
 
 /// <summary>
-/// Generic authentication credential used for both upload and simulation scenarios.
+/// Generic authentication credential used for upload scenarios.
 /// Sensitive fields (passwords, tokens, API keys) are stored encrypted via DPAPI.
 /// </summary>
 public class AuthCredential

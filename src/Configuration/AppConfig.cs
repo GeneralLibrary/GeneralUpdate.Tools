@@ -41,15 +41,6 @@ public class AppConfig
     [JsonProperty("lastPatchOutputDir")]
     public string LastPatchOutputDir { get; set; } = string.Empty;
 
-    [JsonProperty("lastSimulateAppDir")]
-    public string LastSimulateAppDir { get; set; } = string.Empty;
-
-    [JsonProperty("lastSimulatePatchFile")]
-    public string LastSimulatePatchFile { get; set; } = string.Empty;
-
-    [JsonProperty("lastSimulateOutputDir")]
-    public string LastSimulateOutputDir { get; set; } = string.Empty;
-
     [JsonProperty("lastConfigClientPath")]
     public string LastConfigClientPath { get; set; } = string.Empty;
 
@@ -105,23 +96,6 @@ public class AppConfig
     [JsonProperty("uploadAuth")]
     public AuthCredential UploadAuth { get; set; } = new();
 
-    // ── Simulation Configuration ──────────────────────────────
-
-    [JsonProperty("simulationServerPort")]
-    public string SimulationServerPort { get; set; } = "5000";
-
-    [JsonProperty("simulationRequireAuth")]
-    public bool SimulationRequireAuth { get; set; }
-
-    [JsonProperty("simulationAuth")]
-    public AuthCredential SimulationAuth { get; set; } = new();
-
-    [JsonProperty("simulationPlatformType")]
-    public string SimulationPlatformType { get; set; } = "Windows";
-
-    [JsonProperty("simulationAppType")]
-    public string SimulationAppType { get; set; } = "Client";
-
     // ── Feature Switches ──────────────────────────────────────
 
     [JsonProperty("encryptionScanEnabled")]
@@ -144,7 +118,6 @@ public class AppConfig
     {
         // Repair null nested objects (should never be null, but guard against manual JSON edits)
         UploadAuth ??= new AuthCredential();
-        SimulationAuth ??= new AuthCredential();
 
         // Validate numeric ranges
         if (UploadTimeoutSeconds < 10)
@@ -154,6 +127,5 @@ public class AppConfig
 
         // Repair invalid enum values in auth credentials
         UploadAuth.Sanitize();
-        SimulationAuth.Sanitize();
     }
 }

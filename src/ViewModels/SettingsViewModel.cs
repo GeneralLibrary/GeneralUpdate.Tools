@@ -56,11 +56,6 @@ public partial class SettingsViewModel : ViewModelBase
 
     partial void OnSelectedAuthSchemeChanged(int value) => RefreshAuthVisibility();
 
-    // ── Simulation Settings ─────────────────────────────────
-
-    [ObservableProperty] private string _simulationPort = "5000";
-    [ObservableProperty] private bool _simulationRequireAuth;
-
     // ── Feature Switches ─────────────────────────────────────
 
     [ObservableProperty] private bool _encryptionScanEnabled = true;
@@ -98,10 +93,6 @@ public partial class SettingsViewModel : ViewModelBase
         ApiKeyHeaderName = _config.UploadAuth.ApiKeyHeaderName;
         ApiKey = AuthCredentialEncryptor.Unprotect(_config.UploadAuth.EncryptedApiKey);
 
-        // Simulation
-        SimulationPort = _config.SimulationServerPort;
-        SimulationRequireAuth = _config.SimulationRequireAuth;
-
         // Feature switches
         EncryptionScanEnabled = _config.EncryptionScanEnabled;
         AutoValidateSemver = _config.AutoValidateSemver;
@@ -131,10 +122,6 @@ public partial class SettingsViewModel : ViewModelBase
         _config.UploadAuth.LoginUrl = LoginUrl;
         _config.UploadAuth.ApiKeyHeaderName = ApiKeyHeaderName;
         _config.UploadAuth.EncryptedApiKey = AuthCredentialEncryptor.Protect(ApiKey);
-
-        // Simulation
-        _config.SimulationServerPort = SimulationPort;
-        _config.SimulationRequireAuth = SimulationRequireAuth;
 
         // Feature switches
         _config.EncryptionScanEnabled = EncryptionScanEnabled;
