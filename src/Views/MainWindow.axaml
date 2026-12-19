@@ -8,6 +8,7 @@
               x:Name="MainWin"
               x:DataType="vm:MainWindowViewModel"
               Title="{Translate {x:Static lingua:AppLanguageManager+Keys.App_Title}}"
+              Icon="avares://GeneralUpdate.Tools/Assets/generalupdate-tools.ico"
               Width="960" Height="640" MinWidth="780" MinHeight="540"
               WindowStartupLocation="CenterScreen"
               IsTitleBarVisible="False"

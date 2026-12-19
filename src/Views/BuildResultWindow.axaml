@@ -7,6 +7,7 @@
               x:Class="GeneralUpdate.Tools.Views.BuildResultWindow"
               x:DataType="vm:BuildResultWindowViewModel"
               Title="{Binding WindowTitle}"
+              Icon="avares://GeneralUpdate.Tools/Assets/generalupdate-tools.ico"
               Width="720" Height="540"
               MinWidth="520" MinHeight="380"
               WindowStartupLocation="CenterOwner">
