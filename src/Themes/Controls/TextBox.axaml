@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      输入框：BasedOn Semi 的 TextBox 主题，只调整外观（白底、灰蓝细描边、圆角 8、最小高 40、
+      正文 16 号、左对齐并留 12 水平内边距，与 maxsoleg 路径选择器文档化的输入框风格一致，
+      适配本工具以路径、URL 为主的输入内容）。焦点、校验错误等状态沿用 Semi（焦点描边已桥接为品牌主色）。
+    -->
+    <ControlTheme x:Key="GuInputBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="Background" Value="{DynamicResource GuColorSurface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GuColorBorderControl}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource GuRadiusSmall}" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="FontSize" Value="{DynamicResource GuFontSizeBodyLarge}" />
+        <Setter Property="Padding" Value="12,0" />
+    </ControlTheme>
+</ResourceDictionary>

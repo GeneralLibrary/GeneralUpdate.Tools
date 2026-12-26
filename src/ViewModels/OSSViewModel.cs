@@ -22,9 +22,13 @@ public partial class OSSViewModel : ViewModelBase
     [ObservableProperty] private OSSConfigModel _current = new();
     [ObservableProperty] private string _status;
 
+    /// <summary>配置列表是否非空（空态提示用）。</summary>
+    [ObservableProperty] private bool _hasConfigs;
+
     public OSSViewModel(AppConfig config)
     {
         _config = config;
+        Configs.CollectionChanged += (_, _) => HasConfigs = Configs.Count > 0;
     }
 
     private string GetOpenFilePickerTitle()

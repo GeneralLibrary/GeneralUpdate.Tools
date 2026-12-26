@@ -26,8 +26,8 @@ zip/7z only), consumed by GeneralUpdate.Core 11+ `OssVersionRecord`.
 
 ## i18n & Theme
 
-- **中文 / English** toggle in sidebar
-- **Light / Dark** theme with full Semi control library support
+- **中文 / English** toggle in header
+- **Light-only** visual design following the Maxsoleg design system (semantic design tokens, card-based shell, `GuTheme` on top of Semi/Ursa)
 
 ## Quick Start
 
@@ -52,11 +52,12 @@ dotnet publish -c Release -r linux-x64 -p:PublishSingleFile=true
 ```
 src/
 ├── GeneralUpdate.Tools.csproj
-├── App.axaml                    Semi v12 theme
+├── App.axaml                    GuTheme only (light)
+├── Themes/                      Design tokens / Semi-Ursa bridges / control themes / styles
 ├── Models/                      Data models
 ├── Services/                    Diff / Package / Hash
 ├── ViewModels/                  MVVM view models
-├── Views/                       XAML views
+├── Views/                       XAML views (card-based shell)
 └── Assets/
 ```
 

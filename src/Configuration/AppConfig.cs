@@ -22,10 +22,10 @@ public class AppConfig
     public string Theme { get; set; } = "Light";
 
     [JsonProperty("windowWidth")]
-    public double WindowWidth { get; set; } = 960;
+    public double WindowWidth { get; set; } = 1280;
 
     [JsonProperty("windowHeight")]
-    public double WindowHeight { get; set; } = 640;
+    public double WindowHeight { get; set; } = 820;
 
     [JsonProperty("windowMaximized")]
     public bool WindowMaximized { get; set; }

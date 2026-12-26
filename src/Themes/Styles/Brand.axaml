@@ -1,0 +1,22 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+      品牌图形标：页头左上角的圆角方块（主色实底 + 紫蓝光晕投影）。
+      方块内是品牌字母（白色加粗、居中），字母文本由视图提供。
+    -->
+    <Style Selector="Border.BrandGlyph">
+        <Setter Property="Width" Value="38" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="CornerRadius" Value="{DynamicResource GuRadiusCompact}" />
+        <Setter Property="Background" Value="{DynamicResource GuColorPrimary}" />
+        <Setter Property="BoxShadow" Value="{DynamicResource GuShadowLogo}" />
+    </Style>
+    <Style Selector="TextBlock.BrandGlyphText">
+        <Setter Property="FontSize" Value="{DynamicResource GuFontSizeSubtitle}" />
+        <Setter Property="FontWeight" Value="{DynamicResource GuFontWeightBold}" />
+        <Setter Property="Foreground" Value="{DynamicResource GuColorTextOnPrimary}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+</Styles>

@@ -1,0 +1,53 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      语义色板：数值照抄 maxsoleg UI设计规范.md 第 2 节（源自 1208设备软件ui优化.fig 程序化解析）。
+      业务 axaml 只允许引用 Gu* token，不写死颜色；要新颜色先在这里登记（编码红线 R10）。
+      设计稿仅浅色方案，token 不区分主题变体，外壳固定 RequestedThemeVariant="Light"。
+    -->
+
+    <!-- 品牌：主色克制使用，只出现在选中态、主操作按钮、强调文字与图标 -->
+    <Color x:Key="GuBrandColor">#1F69E0</Color>
+    <SolidColorBrush x:Key="GuColorPrimary" Color="{StaticResource GuBrandColor}" />
+    <SolidColorBrush x:Key="GuColorPrimaryHover" Color="#3B7BE6" />
+    <SolidColorBrush x:Key="GuColorPrimaryPressed" Color="#1A58B8" />
+    <SolidColorBrush x:Key="GuColorPrimaryTint" Color="#EAF2FF" />
+    <SolidColorBrush x:Key="GuColorPrimaryTintHover" Color="#DCE8FF" />
+    <SolidColorBrush x:Key="GuColorPrimaryTintPressed" Color="#CFE0FF" />
+
+    <!-- 面：页面底色上浮卡片，卡片面为白色系 -->
+    <SolidColorBrush x:Key="GuColorPageBackground" Color="#F3F6FB" />
+    <SolidColorBrush x:Key="GuColorSurface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="GuColorSurfaceSubtle" Color="#F7F9FD" />
+    <SolidColorBrush x:Key="GuColorSurfaceMuted" Color="#F2F4F8" />
+
+    <!-- 描边：通用细描边与半透明卡片描边 -->
+    <SolidColorBrush x:Key="GuColorBorder" Color="#E8EDF5" />
+    <SolidColorBrush x:Key="GuColorBorderCard" Color="#C1CCDE" Opacity="0.5" />
+    <SolidColorBrush x:Key="GuColorBorderControl" Color="#DCE5F2" />
+    <SolidColorBrush x:Key="GuColorDivider" Color="#F0F2F6" />
+
+    <!-- 文字：五级层级，按信息重要度选级 -->
+    <SolidColorBrush x:Key="GuColorText" Color="#293650" />
+    <SolidColorBrush x:Key="GuColorTextSecondary" Color="#52617A" />
+    <SolidColorBrush x:Key="GuColorTextTertiary" Color="#68758D" />
+    <SolidColorBrush x:Key="GuColorTextQuaternary" Color="#8390A3" />
+    <SolidColorBrush x:Key="GuColorTextMuted" Color="#99A2B3" />
+    <SolidColorBrush x:Key="GuColorTextOnPrimary" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="GuColorOnPrimaryFaint" Color="#24FFFFFF" />
+    <SolidColorBrush x:Key="GuColorWatermark" Color="#C5CBD6" />
+
+    <!-- 状态：Soft 底 = 基色低透明度铺在白底上，饱和色只用于圆点、文字与描边 -->
+    <SolidColorBrush x:Key="GuColorSuccess" Color="#37A877" />
+    <SolidColorBrush x:Key="GuColorSuccessSoft" Color="#37A877" Opacity="0.12" />
+    <SolidColorBrush x:Key="GuColorDanger" Color="#FF6077" />
+    <SolidColorBrush x:Key="GuColorDangerSoft" Color="#FF6077" Opacity="0.10" />
+    <SolidColorBrush x:Key="GuColorNeutral" Color="#8B95A7" />
+    <SolidColorBrush x:Key="GuColorNeutralSoft" Color="#8B95A7" Opacity="0.12" />
+
+    <!-- 窗口部件：页头窗口控制按钮的悬停底 -->
+    <SolidColorBrush x:Key="GuColorCloseButton" Color="#F4F6FA" />
+
+    <!-- 弹窗遮罩：40% 深蓝灰（照抄 maxsoleg DialogMask） -->
+    <SolidColorBrush x:Key="GuColorDialogMask" Color="#6625334C" />
+</ResourceDictionary>

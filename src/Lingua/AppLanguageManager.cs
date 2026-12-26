@@ -101,5 +101,6 @@ public sealed class AppLanguageManager : LanguageManager
         public static LinguaKey Settings_Reset    => new("Settings.Reset", Instance);
         public static LinguaKey Upload_Success    => new("Upload.Success", Instance);
         public static LinguaKey Upload_Failed     => new("Upload.Failed", Instance);
+        public static LinguaKey Common_Ok         => new("Common_Ok", Instance);
     }
 }

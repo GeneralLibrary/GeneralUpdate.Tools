@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      字号阶梯：按角色命名、按数值使用（照抄 maxsoleg）。字体族沿用 Semi 的 SemiFontFamilyRegular，
+      任何控件不单独设 FontFamily。字重只有 Medium（标签/按钮/卡片标题）与 Bold（标题/数值/强调）两档。
+    -->
+    <x:Double x:Key="GuFontSizeMicro">10</x:Double>
+    <x:Double x:Key="GuFontSizeCaption">12</x:Double>
+    <x:Double x:Key="GuFontSizeBody">14</x:Double>
+    <x:Double x:Key="GuFontSizeBodyLarge">16</x:Double>
+    <x:Double x:Key="GuFontSizeSubtitle">18</x:Double>
+    <x:Double x:Key="GuFontSizeTitle">20</x:Double>
+    <x:Double x:Key="GuFontSizeDialogTitle">22</x:Double>
+    <x:Double x:Key="GuFontSizeHeadline">24</x:Double>
+    <x:Double x:Key="GuFontSizeDisplay">36</x:Double>
+    <FontWeight x:Key="GuFontWeightMedium">500</FontWeight>
+    <FontWeight x:Key="GuFontWeightBold">700</FontWeight>
+    <x:Double x:Key="GuLetterSpacingCaption">1.5</x:Double>
+    <x:Double x:Key="GuLetterSpacingEyebrow">2</x:Double>
+</ResourceDictionary>

@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Specialized;
+using Avalonia.Controls;
 using AvaloniaEdit;
 using GeneralUpdate.Tools.ViewModels;
-using Ursa.Controls;
 
 namespace GeneralUpdate.Tools.Views;
 
-public partial class BuildResultWindow : UrsaWindow
+public partial class BuildResultWindow : Window
 {
     private readonly BuildResultWindowViewModel _vm;
 

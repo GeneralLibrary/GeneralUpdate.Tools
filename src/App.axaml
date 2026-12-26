@@ -2,15 +2,18 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="GeneralUpdate.Tools.App"
              xmlns:local="using:GeneralUpdate.Tools"
-             xmlns:semi="https://irihi.tech/semi"
-             RequestedThemeVariant="Default">
+             xmlns:themes="using:GeneralUpdate.Tools.Themes"
+             RequestedThemeVariant="Light">
     <Application.DataTemplates>
         <local:ViewLocator/>
     </Application.DataTemplates>
+    <!--
+      主题：Semi + Ursa 基座、设计 token 与控件主题全部封装在 GuTheme 里，外壳只放这一行。
+      设计照抄 maxsoleg（仅浅色方案），主题 token 不区分明暗变体，故固定 Light（跟随系统会在深色模式下混色）。
+    -->
     <Application.Styles>
-        <FluentTheme />
-        <semi:SemiTheme Locale="zh-CN" />
-        <semi:UrsaSemiTheme />
+        <themes:GuTheme />
+        <!-- AvaloniaEdit 日志编辑器沿用其 Fluent 主题（在 Light 变体下渲染） -->
         <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
     </Application.Styles>
 </Application>

@@ -2,172 +2,237 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:GeneralUpdate.Tools.ViewModels"
              xmlns:svc="using:GeneralUpdate.Tools.Services"
+             xmlns:conv="using:GeneralUpdate.Tools.Converters"
              x:Class="GeneralUpdate.Tools.Views.MobilePackagingView"
              x:DataType="vm:MobilePackagingViewModel">
     <ScrollViewer>
-        <StackPanel Margin="28,24" Spacing="14">
-            <!-- Title -->
-            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Title]}"
-                       FontSize="20" FontWeight="Bold"/>
+        <StackPanel 
+                    Spacing="{DynamicResource GuPageSpacing}">
 
-            <!-- Mode Switch (File / Project) -->
-            <Border Padding="8,6" CornerRadius="4"
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
-                <Grid ColumnDefinitions="Auto,*,Auto">
-                    <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Mode]}"
-                               VerticalAlignment="Center" Margin="8,0"/>
-                    <ToggleSwitch Grid.Column="2" IsChecked="{Binding Model.UseProjectMode}"
-                                  IsEnabled="{Binding !IsProcessing}"
-                                  OnContent="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProjectMode]}"
-                                  OffContent="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.FileMode]}"/>
+            <!-- 页头 -->
+            <StackPanel Spacing="4">
+                <TextBlock Classes="PageEyebrow" Text="MOBILE PACKAGE"/>
+                <TextBlock Classes="PageTitle"
+                           Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Title]}"/>
+                <TextBlock Classes="PageDescription"
+                           Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Desc]}"/>
+            </StackPanel>
+
+            <!-- 模式切换：分段控件（File / Project），双向绑定 UseProjectMode -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                      MinHeight="{DynamicResource GuFormFieldHeight}">
+                    <TextBlock Classes="FormLabel"
+                               Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Mode]}"/>
+                    <Border Grid.Column="1" Theme="{StaticResource GuSegmentedTrack}"
+                            MaxWidth="320" HorizontalAlignment="Left">
+                        <ListBox Theme="{StaticResource GuSegmented}"
+                                 SelectedIndex="{Binding Model.UseProjectMode, Converter={x:Static conv:BoolToIndexConverter.Instance}}"
+                                 IsEnabled="{Binding !IsProcessing}">
+                            <ListBoxItem Theme="{StaticResource GuSegmentedItem}"
+                                         Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.FileMode]}"/>
+                            <ListBoxItem Theme="{StaticResource GuSegmentedItem}"
+                                         Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProjectMode]}"/>
+                        </ListBox>
+                    </Border>
                 </Grid>
             </Border>
 
-            <!-- File Mode Section -->
-            <Border Padding="16" CornerRadius="8"
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+            <!-- 文件模式 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}"
                     IsVisible="{Binding !Model.UseProjectMode}">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.PackageFile]}"
-                               FontSize="14" FontWeight="SemiBold"/>
-                    <Grid ColumnDefinitions="Auto,*,Auto">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.FilePath]}"
-                                   VerticalAlignment="Center" Width="85"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.FilePath}"
-                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.FilePlaceholder]}"
-                                 IsReadOnly="True" Margin="8,0"/>
-                        <Button Grid.Column="2" Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Browse]}"
-                                Command="{Binding SelectFileCommand}" MinWidth="70"/>
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.PackageFile]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.FilePath]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.FilePath}" IsReadOnly="True"
+                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.FilePlaceholder]}"/>
+                        <Button Grid.Column="2" Theme="{StaticResource GuSecondaryCompactButton}" VerticalAlignment="Center"
+                                Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Browse]}"
+                                Command="{Binding SelectFileCommand}"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Format]}"
-                                   VerticalAlignment="Center" Width="85"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.FormatDisplay}"
-                                 IsReadOnly="True" Margin="8,0"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Format]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.FormatDisplay}" IsReadOnly="True"/>
                     </Grid>
-                    <Button Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Analyze]}"
-                            Command="{Binding AnalyzeCommand}" IsEnabled="{Binding !IsProcessing}"
-                            HorizontalAlignment="Stretch"/>
+                    <Button Theme="{StaticResource GuSecondaryButton}"
+                            Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Analyze]}"
+                            Command="{Binding AnalyzeCommand}"
+                            IsEnabled="{Binding !IsProcessing}"/>
                 </StackPanel>
             </Border>
 
-            <!-- Project Mode Section -->
-            <Border Padding="16" CornerRadius="8"
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+            <!-- 项目模式 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}"
                     IsVisible="{Binding Model.UseProjectMode}">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProjectFile]}"
-                               FontSize="14" FontWeight="SemiBold"/>
-                    <Grid ColumnDefinitions="Auto,*,Auto">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.CsprojPath]}"
-                                   VerticalAlignment="Center" Width="85"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.ProjectPath}"
-                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProjectPlaceholder]}"
-                                 IsReadOnly="True" Margin="8,0"/>
-                        <Button Grid.Column="2" Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Browse]}"
-                                Command="{Binding SelectProjectCommand}" MinWidth="70"/>
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProjectFile]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.CsprojPath]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.ProjectPath}" IsReadOnly="True"
+                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProjectPlaceholder]}"/>
+                        <Button Grid.Column="2" Theme="{StaticResource GuSecondaryCompactButton}" VerticalAlignment="Center"
+                                Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Browse]}"
+                                Command="{Binding SelectProjectCommand}"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProjectType]}"
-                                   VerticalAlignment="Center" Width="85"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.ProjectType}"
-                                 IsReadOnly="True" Margin="8,0"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProjectType]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.ProjectType}" IsReadOnly="True"/>
                     </Grid>
-                    <Button Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.BuildAndLocate]}"
-                            Command="{Binding BuildAndLocateCommand}" IsEnabled="{Binding !IsProcessing}"
-                            HorizontalAlignment="Stretch"/>
+                    <Button Theme="{StaticResource GuSecondaryButton}"
+                            Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.BuildAndLocate]}"
+                            Command="{Binding BuildAndLocateCommand}"
+                            IsEnabled="{Binding !IsProcessing}"/>
                 </StackPanel>
             </Border>
 
-            <!-- Metadata Section -->
-            <Border Padding="16" CornerRadius="8"
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Metadata]}"
-                               FontSize="14" FontWeight="SemiBold"/>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.PackageName]}"
-                                   VerticalAlignment="Center" Width="100"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.PackageName}" Margin="8,0"
+            <!-- 元数据 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Metadata]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.PackageName]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.PackageName}"
                                  PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.EditableHint]}"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.VersionName]}"
-                                   VerticalAlignment="Center" Width="100"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.VersionName}" Margin="8,0"
+                    <Grid ColumnDefinitions="Auto,*,Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.VersionName]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.VersionName}"
+                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.EditableHint]}"/>
+                        <TextBlock Grid.Column="2" Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.VersionCode]}"/>
+                        <TextBox Grid.Column="3" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.VersionCode}"
                                  PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.EditableHint]}"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.VersionCode]}"
-                                   VerticalAlignment="Center" Width="100"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.VersionCode}" Margin="8,0"
-                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.EditableHint]}"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Sha256]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.Sha256Hash}" IsReadOnly="True"
+                                 FontFamily="Consolas,monospace"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Sha256]}"
-                                   VerticalAlignment="Center" Width="100"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.Sha256Hash}" IsReadOnly="True"
-                                 FontFamily="Consolas,monospace" FontSize="11" Margin="8,0"/>
-                    </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.FileSize]}"
-                                   VerticalAlignment="Center" Width="100"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.FileSizeDisplay}" IsReadOnly="True" Margin="8,0"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.FileSize]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.FileSizeDisplay}" IsReadOnly="True"/>
                     </Grid>
                 </StackPanel>
             </Border>
 
-            <!-- Upload Configuration -->
-            <Border Padding="16" CornerRadius="8"
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.UploadConfig]}"
-                               FontSize="14" FontWeight="SemiBold"/>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Platform]}"
-                                   VerticalAlignment="Center" Width="100"/>
-                        <TextBox Grid.Column="1" Text="Android" IsReadOnly="True" Margin="8,0"/>
+            <!-- 上传配置 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.UploadConfig]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Platform]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="Android" IsReadOnly="True"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProductId]}"
-                                   VerticalAlignment="Center" Width="100"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.ProductId}"
-                                 PlaceholderText="e.g. 2d974e2a-31e6-4887-9bb1-b4689e98c77a" Margin="8,0"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProductId]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.ProductId}"
+                                 PlaceholderText="e.g. 2d974e2a-31e6-4887-9bb1-b4689e98c77a"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProductName]}"
-                                   VerticalAlignment="Center" Width="100"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.ProductName}" Margin="8,0"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ProductName]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.ProductName}"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ReleaseNotes]}"
-                                   VerticalAlignment="Top" Width="100"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.ReleaseNotes}" AcceptsReturn="True"
-                                 MinHeight="60" Margin="8,0"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ReleaseNotes]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.ReleaseNotes}" AcceptsReturn="True" MinHeight="80" TextWrapping="Wrap"/>
                     </Grid>
                     <CheckBox IsChecked="{Binding Model.IsForcibly}"
                               Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ForcedUpdate]}"/>
-                    <Grid ColumnDefinitions="Auto,*,Auto">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.OutputDir]}"
-                                   VerticalAlignment="Center" Width="100"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.OutputDirectory}"
-                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.OutputPlaceholder]}"
-                                 IsReadOnly="True" Margin="8,0"/>
-                        <Button Grid.Column="2" Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Browse]}"
-                                Command="{Binding SelectOutputCommand}" MinWidth="70"/>
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.OutputDir]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.OutputDirectory}" IsReadOnly="True"
+                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.OutputPlaceholder]}"/>
+                        <Button Grid.Column="2" Theme="{StaticResource GuSecondaryCompactButton}" VerticalAlignment="Center"
+                                Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.Browse]}"
+                                Command="{Binding SelectOutputCommand}"/>
                     </Grid>
                 </StackPanel>
             </Border>
 
-            <!-- Action Buttons -->
-            <StackPanel Spacing="8">
-                <Button Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.UploadAndGenerate]}"
-                        Command="{Binding UploadCommand}" IsEnabled="{Binding !IsProcessing}"
-                        Height="40" FontSize="14" HorizontalAlignment="Stretch"/>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                    <Button Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ExportRecord]}"
-                            Command="{Binding ExportRecordOnlyCommand}" IsEnabled="{Binding !IsProcessing}"/>
-                    <Button Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.OpenOutput]}"
+            <!-- 操作区 -->
+            <StackPanel Spacing="{DynamicResource GuActionSpacing}">
+                <Button Theme="{StaticResource GuPrimaryButton}"
+                        Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.UploadAndGenerate]}"
+                        Command="{Binding UploadCommand}"
+                        IsEnabled="{Binding !IsProcessing}"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                            Spacing="{DynamicResource GuActionSpacing}">
+                    <Button Theme="{StaticResource GuSecondaryButton}" MinWidth="140"
+                            Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.ExportRecord]}"
+                            Command="{Binding ExportRecordOnlyCommand}"
+                            IsEnabled="{Binding !IsProcessing}"/>
+                    <Button Theme="{StaticResource GuSecondaryButton}" MinWidth="140"
+                            Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Mobile.OpenOutput]}"
                             Command="{Binding OpenOutputDirCommand}"/>
                 </StackPanel>
             </StackPanel>

@@ -5,136 +5,168 @@
              x:Class="GeneralUpdate.Tools.Views.ConfigView"
              x:DataType="vm:ConfigViewModel">
     <ScrollViewer>
-        <StackPanel Margin="28,24" Spacing="14">
+        <StackPanel 
+                    Spacing="{DynamicResource GuPageSpacing}">
 
-            <!-- Title -->
-            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Title]}"
-                       FontSize="20" FontWeight="Bold"/>
+            <!-- 页头 -->
+            <StackPanel Spacing="4">
+                <TextBlock Classes="PageEyebrow" Text="CONFIG GENERATOR"/>
+                <TextBlock Classes="PageTitle"
+                           Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Title]}"/>
+                <TextBlock Classes="PageDescription"
+                           Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Desc]}"/>
+            </StackPanel>
 
-            <!-- Client .csproj -->
-            <Border Padding="16" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
-                <StackPanel Spacing="6">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.ClientPath]}"
-                               FontSize="14" FontWeight="SemiBold"/>
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBox Grid.Column="0" Text="{Binding Model.ClientPath}" PlaceholderText=".csproj path..."
-                                 IsReadOnly="False"/>
-                        <Button Grid.Column="1" Margin="8,0,0,0" MinWidth="80"
+            <!-- 项目文件 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Projects]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.ClientPath]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.ClientPath}" PlaceholderText=".csproj path..."/>
+                        <Button Grid.Column="2" Theme="{StaticResource GuSecondaryCompactButton}" VerticalAlignment="Center"
                                 Command="{Binding BrowseClientCommand}"
                                 Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Browse]}"/>
                     </Grid>
-                </StackPanel>
-            </Border>
-
-            <!-- Upgrade .csproj -->
-            <Border Padding="16" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
-                <StackPanel Spacing="6">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.UpgradePath]}"
-                               FontSize="14" FontWeight="SemiBold"/>
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBox Grid.Column="0" Text="{Binding Model.UpgradePath}" PlaceholderText=".csproj path... (optional)"
-                                 IsReadOnly="False"/>
-                        <Button Grid.Column="1" Margin="8,0,0,0" MinWidth="80"
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.UpgradePath]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.UpgradePath}" PlaceholderText=".csproj path... (optional)"/>
+                        <Button Grid.Column="2" Theme="{StaticResource GuSecondaryCompactButton}" VerticalAlignment="Center"
                                 Command="{Binding BrowseUpgradeCommand}"
                                 Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Browse]}"/>
                     </Grid>
+                    <Button Theme="{StaticResource GuSecondaryButton}" MaxWidth="220"
+                            HorizontalAlignment="Right"
+                            Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Analyze]}"
+                            Command="{Binding AnalyzeCommand}"
+                            IsEnabled="{Binding Model.IsAnalyzing, Converter={x:Static BoolConverters.Not}}"/>
                 </StackPanel>
             </Border>
 
-            <!-- Analyze button -->
-            <Button Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Analyze]}"
-                    Command="{Binding AnalyzeCommand}"
-                    IsEnabled="{Binding Model.IsAnalyzing, Converter={x:Static BoolConverters.Not}}"
-                    HorizontalAlignment="Right" MinWidth="120"/>
-
-            <!-- Editable form -->
-            <Border Padding="16" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Fields]}"
-                               FontSize="14" FontWeight="SemiBold"/>
-
-                    <!-- Auto-analyzed fields -->
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.AutoAnalyzed]}"
-                               FontSize="12" Opacity="0.7"/>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Width="130"
+            <!-- 字段 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Fields]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <TextBlock Classes="Hint"
+                               Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.AutoAnalyzed]}"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
                                    Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.MainAppName]}"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.MainAppName}" Margin="8,0"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.MainAppName}"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Width="130"
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
                                    Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.UpdateAppName]}"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.UpdateAppName}" Margin="8,0"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.UpdateAppName}"/>
                     </Grid>
-
-                    <!-- Manual input fields -->
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.ManualInput]}"
-                               FontSize="12" Opacity="0.7" Margin="0,4,0,0"/>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Width="130"
+                    <TextBlock Classes="Hint" Margin="0,6,0,0"
+                               Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.ManualInput]}"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
                                    Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.ClientVersion]}"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.ClientVersion}" Margin="8,0"
-                                 PlaceholderText="1.0.0 (semver)"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.ClientVersion}" PlaceholderText="1.0.0 (semver)"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Width="130"
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
                                    Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.UpgradeClientVersion]}"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.UpgradeClientVersion}" Margin="8,0"
-                                 PlaceholderText="1.0.0 (semver)"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.UpgradeClientVersion}" PlaceholderText="1.0.0 (semver)"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Width="130"
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
                                    Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.AppType]}"/>
-                        <ComboBox Grid.Column="1" Margin="8,0" ItemsSource="{Binding AppTypes}"
+                        <ComboBox Theme="{StaticResource GuComboBox}" Grid.Column="1" MinWidth="200" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                  ItemsSource="{Binding AppTypes}"
                                   SelectedItem="{Binding Model.AppType}"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Width="130"
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
                                    Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.ProductId]}"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.ProductId}" Margin="8,0"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.ProductId}"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*">
-                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Width="130"
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
                                    Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.UpdatePath]}"/>
-                        <TextBox Grid.Column="1" Text="{Binding Model.UpdatePath}" Margin="8,0"
-                                 PlaceholderText="update/"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Model.UpdatePath}" PlaceholderText="update/"/>
                     </Grid>
                 </StackPanel>
             </Border>
 
-            <!-- Toggles -->
-            <StackPanel Spacing="6">
+            <!-- 生成选项 -->
+            <StackPanel Spacing="10">
                 <CheckBox IsChecked="{Binding Model.OpenManifestDir}"
                           Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.OpenManifestDir]}"/>
                 <CheckBox IsChecked="{Binding Model.OpenSampleDir}"
                           Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.OpenSampleDir]}"/>
             </StackPanel>
 
-            <!-- Action buttons -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-                <Button Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Generate]}"
-                        Command="{Binding GenerateCommand}" MinWidth="140"
+            <!-- 操作区 -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        Spacing="{DynamicResource GuActionSpacing}">
+                <Button Theme="{StaticResource GuSecondaryButton}" MinWidth="160"
+                        Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.GenerateSample]}"
+                        Command="{Binding GenerateSampleCommand}"
                         IsEnabled="{Binding IsBusy, Converter={x:Static BoolConverters.Not}}"/>
-                <Button Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.GenerateSample]}"
-                        Command="{Binding GenerateSampleCommand}" MinWidth="160"
+                <Button Theme="{StaticResource GuPrimaryButton}" MinWidth="140"
+                        Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Generate]}"
+                        Command="{Binding GenerateCommand}"
                         IsEnabled="{Binding IsBusy, Converter={x:Static BoolConverters.Not}}"/>
             </StackPanel>
 
-            <!-- Preview -->
-            <Border Padding="16" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
-                <StackPanel Spacing="6">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Preview]}"
-                               FontSize="14" FontWeight="SemiBold"/>
-                    <TextBox Text="{Binding Model.PreviewJson}" IsReadOnly="True" FontFamily="Courier New"
-                             MinHeight="180" AcceptsReturn="True" TextWrapping="NoWrap"/>
+            <!-- JSON 预览 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuContentSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.Preview]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <TextBox Theme="{StaticResource GuInputBox}" MinHeight="180"
+                             Text="{Binding Model.PreviewJson}" IsReadOnly="True"
+                             FontFamily="Consolas,monospace" AcceptsReturn="True" TextWrapping="NoWrap"/>
                 </StackPanel>
             </Border>
 
-            <Border Padding="14" CornerRadius="6" Background="{DynamicResource SystemControlBackgroundChromeLowBrush}">
-                <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.CodeHint]}"
-                           FontFamily="Courier New" FontSize="12" TextWrapping="Wrap"/>
+            <!-- 代码提示 -->
+            <Border Theme="{StaticResource GuChip}" Padding="14,10">
+                <TextBlock Classes="Hint" TextWrapping="Wrap"
+                           Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Config.CodeHint]}"/>
             </Border>
-
         </StackPanel>
     </ScrollViewer>
 </UserControl>

@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      阴影极轻、色调偏蓝：全部是深蓝灰系低透明度分层投影，品牌元素才允许主色投影。
+      格式 X Y 模糊 扩散 颜色（AABBGGRR）。阴影画在元素边界之外，所在容器不能裁剪，
+      四周留白需大于等于模糊与偏移；清空阴影写 none，不能写 {x:Null}。
+    -->
+    <BoxShadows x:Key="GuShadowShell">0 8 24 0 #0D3D547A</BoxShadows>
+    <BoxShadows x:Key="GuShadowCard">0 5 18 0 #0A3E547A</BoxShadows>
+    <BoxShadows x:Key="GuShadowSubtle">0 4 12 0 #083E547A</BoxShadows>
+    <BoxShadows x:Key="GuShadowPrimaryButton">0 5 12 0 #2B1F69E0</BoxShadows>
+    <!-- 选中导航项的主色光晕（收窄：偏移+模糊 ≤ 导航项间隙 10，避免被相邻项不透明底遮挡） -->
+    <BoxShadows x:Key="GuShadowPrimaryGlow">0 3 7 0.18 #4355FF</BoxShadows>
+    <BoxShadows x:Key="GuShadowLogo">0 7 14 0.20 #4355FF</BoxShadows>
+    <!-- 自绘窗体本体：透明窗口内由 RootFrame 绘制，窗框四周留白 ≥ 偏移+模糊（照抄 GeneralPack ShadowWindow） -->
+    <BoxShadows x:Key="GuShadowWindow">0 10 30 0 #291C2B4C</BoxShadows>
+    <!-- 弹窗（照抄 GeneralPack ShadowDialog） -->
+    <BoxShadows x:Key="GuShadowDialog">0 20 70 0 #331C2B4C</BoxShadows>
+</ResourceDictionary>
