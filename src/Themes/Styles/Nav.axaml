@@ -1,0 +1,21 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+      侧栏导航内容层变色（照抄 GeneralPack Styles/Nav.axaml）：ItemTemplate 里的图标底框/线性图标/文字
+      随选中态变色。必须用普通 Styles 的后代选择器（ControlTheme 内不允许直接嵌套后代选择器）。
+      未选中项图标与文字同用 Secondary 一档，与侧栏的灰蓝层次一致。
+    -->
+    <Style Selector="ListBoxItem Path#NavIcon">
+        <Setter Property="Stroke" Value="{DynamicResource GuColorTextSecondary}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Border#NavIconBox">
+        <Setter Property="Background" Value="{DynamicResource GuColorOnPrimaryFaint}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Path#NavIcon">
+        <Setter Property="Stroke" Value="{DynamicResource GuColorTextOnPrimary}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected TextBlock.NavText">
+        <Setter Property="Foreground" Value="{DynamicResource GuColorTextOnPrimary}" />
+    </Style>
+</Styles>

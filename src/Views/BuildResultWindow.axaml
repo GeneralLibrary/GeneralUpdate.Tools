@@ -1,52 +1,101 @@
-<u:UrsaWindow xmlns="https://github.com/avaloniaui"
-              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-              xmlns:u="https://irihi.tech/ursa"
-              xmlns:vm="using:GeneralUpdate.Tools.ViewModels"
-              xmlns:svc="using:GeneralUpdate.Tools.Services"
-              xmlns:avalonedit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
-              x:Class="GeneralUpdate.Tools.Views.BuildResultWindow"
-              x:DataType="vm:BuildResultWindowViewModel"
-              Title="{Binding WindowTitle}"
-              Icon="avares://GeneralUpdate.Tools/Assets/generalupdate-tools.ico"
-              Width="720" Height="540"
-              MinWidth="520" MinHeight="380"
-              WindowStartupLocation="CenterOwner">
-    <DockPanel LastChildFill="True" Margin="16">
-        <!-- Bottom buttons -->
-        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
-                    HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
-            <Button x:Name="OpenOutputBtn"
-                    Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Result.OpenOutput]}"
-                    IsEnabled="{Binding CanOpenOutput}"
-                    MinWidth="120" Height="32"
-                    Click="OnOpenOutputClick"/>
-            <Button x:Name="ExitBtn"
-                    Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Result.Exit]}"
-                    MinWidth="80" Height="32"
-                    Click="OnExitClick"/>
-        </StackPanel>
+<Window x:Class="GeneralUpdate.Tools.Views.BuildResultWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GeneralUpdate.Tools.ViewModels"
+        xmlns:svc="using:GeneralUpdate.Tools.Services"
+        xmlns:avalonedit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+        xmlns:lingua="using:Irihi.Lingua"
+        x:DataType="vm:BuildResultWindowViewModel"
+        Title="{Binding WindowTitle}"
+        WindowDecorations="None"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        TransparencyLevelHint="Transparent"
+        TransparencyBackgroundFallback="Transparent"
+        Background="{DynamicResource GuColorDialogMask}">
 
-        <!-- Running indicator (top of editor area) -->
-        <Border DockPanel.Dock="Top" Padding="8,6" CornerRadius="4"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                IsVisible="{Binding IsRunning}" Margin="0,0,0,8">
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <ProgressBar IsIndeterminate="True" Width="160" Height="6" VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Result.Running]}"
-                           FontSize="13" VerticalAlignment="Center"/>
-            </StackPanel>
+    <!--
+      规范弹窗（照抄 GeneralPack 弹窗规格）：遮罩窗口 + 居中圆角卡片 + 弹窗投影。
+      窗口尺寸与定位由 DialogHelper 对齐宿主客户区，卡片固定宽 760（GuDialogWidth）。
+      头部 84（标题 22 号 Bold + 副标题 + 36×36 关闭钮）、正文内边距 32,30、底栏按钮右对齐。
+    -->
+    <Panel>
+        <Border Width="{DynamicResource GuDialogWidth}" Height="560"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="{DynamicResource GuColorSurface}"
+                BorderBrush="{DynamicResource GuColorBorder}" BorderThickness="1"
+                CornerRadius="{DynamicResource GuRadiusShell}"
+                BoxShadow="{DynamicResource GuShadowDialog}">
+            <Grid RowDefinitions="Auto,*,Auto">
+
+                <!-- 卡片头：标题 + 副标题 + 关闭钮 -->
+                <Border Height="{DynamicResource GuDialogHeaderHeight}"
+                        Padding="{DynamicResource GuDialogHeaderPadding}"
+                        BorderBrush="{DynamicResource GuColorDivider}" BorderThickness="0,0,0,1">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource GuContentSpacing}">
+                        <StackPanel VerticalAlignment="Center" Spacing="4">
+                            <TextBlock Text="{Binding WindowTitle}"
+                                       FontSize="{DynamicResource GuFontSizeDialogTitle}"
+                                       FontWeight="{DynamicResource GuFontWeightBold}"
+                                       Foreground="{DynamicResource GuColorText}"/>
+                            <TextBlock Text="{Translate {x:Static lingua:AppLanguageManager+Keys.App_Title}}"
+                                       Classes="FooterNote"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Classes="Close" Theme="{StaticResource GuCaptionButton}"
+                                Width="{DynamicResource GuDialogCloseSize}" Height="{DynamicResource GuDialogCloseSize}"
+                                VerticalAlignment="Center" Click="OnExitClick"
+                                ToolTip.Tip="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Window.Close]}">
+                            <Path Width="14" Height="14" Stretch="None"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.5" StrokeLineCap="Round" Data="M4,4 L12,12 M12,4 L4,12"/>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- 正文：运行指示条 + 日志编辑器（RowSpacing 走 token，指示条隐藏时保留呼吸间隙） -->
+                <Grid Grid.Row="1" Margin="{DynamicResource GuDialogBodyMargin}"
+                      RowDefinitions="Auto,*" RowSpacing="{DynamicResource GuPageSpacing}">
+                    <Border Grid.Row="0" Padding="14,10" CornerRadius="{DynamicResource GuRadiusSmall}"
+                            Background="{DynamicResource GuColorSurfaceSubtle}"
+                            BorderBrush="{DynamicResource GuColorBorder}" BorderThickness="1"
+                            IsVisible="{Binding IsRunning}">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <ProgressBar IsIndeterminate="True" Width="160" Height="6" VerticalAlignment="Center"/>
+                            <TextBlock Classes="Hint" VerticalAlignment="Center"
+                                       Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Result.Running]}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <avalonedit:TextEditor Grid.Row="1" x:Name="LogEditor"
+                                           IsReadOnly="True"
+                                           ShowLineNumbers="True"
+                                           FontFamily="Consolas,monospace"
+                                           FontSize="11"
+                                           WordWrap="True"
+                                           HorizontalScrollBarVisibility="Auto"
+                                           VerticalScrollBarVisibility="Visible"
+                                           Background="Transparent"
+                                           Foreground="{DynamicResource GuColorText}"/>
+                </Grid>
+
+                <!-- 底栏：次级在左、主操作在右 -->
+                <Border Grid.Row="2" Padding="{DynamicResource GuDialogFooterPadding}"
+                        BorderBrush="{DynamicResource GuColorDivider}" BorderThickness="0,1,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                Spacing="{DynamicResource GuActionSpacing}">
+                        <Button Theme="{StaticResource GuSecondaryButton}" x:Name="OpenOutputBtn"
+                                Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Result.OpenOutput]}"
+                                IsEnabled="{Binding CanOpenOutput}"
+                                MinWidth="120"
+                                Click="OnOpenOutputClick"/>
+                        <Button Theme="{StaticResource GuPrimaryButton}" x:Name="ExitBtn"
+                                Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Result.Exit]}"
+                                MinWidth="80"
+                                Click="OnExitClick"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
         </Border>
-
-        <!-- AvaloniaEdit log viewer -->
-        <avalonedit:TextEditor x:Name="LogEditor"
-                               IsReadOnly="True"
-                               ShowLineNumbers="True"
-                               FontFamily="Consolas,monospace"
-                               FontSize="11"
-                               WordWrap="True"
-                               HorizontalScrollBarVisibility="Auto"
-                               VerticalScrollBarVisibility="Visible"
-                               Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
-    </DockPanel>
-</u:UrsaWindow>
+    </Panel>
+</Window>

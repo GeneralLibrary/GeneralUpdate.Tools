@@ -56,6 +56,29 @@ public partial class SettingsViewModel : ViewModelBase
 
     partial void OnSelectedAuthSchemeChanged(int value) => RefreshAuthVisibility();
 
+    // ── General (Language) ───────────────────────────────────
+
+    /// <summary>界面语言分段索引：0=中文，1=English（语言名固定以各自语言显示，不随切换翻译）。</summary>
+    [ObservableProperty] private int _localeIndex;
+
+    partial void OnLocaleIndexChanged(int value)
+    {
+        var newLocale = value == 1 ? "en-US" : "zh-CN";
+        if (_loc.Locale == newLocale)
+            return;
+
+        // Update legacy localization (triggers PropertyChanged → Lingua syncs via listener)
+        _loc.Locale = newLocale;
+
+        // Also update Lingua directly for reactive observable subscribers
+        Irihi.Lingua.AppLanguageManager.Instance.UpdateCulture(
+            new System.Globalization.CultureInfo(newLocale));
+
+        // Persist immediately (language is an instant-apply preference, not part of the Save form)
+        _config.Language = newLocale;
+        ConfigService.SafeFireAndForgetSave(ConfigServiceSingleton.Instance);
+    }
+
     // ── Feature Switches ─────────────────────────────────────
 
     [ObservableProperty] private bool _encryptionScanEnabled = true;
@@ -76,6 +99,9 @@ public partial class SettingsViewModel : ViewModelBase
     /// <summary>Populate VM fields from the current AppConfig.</summary>
     private void LoadFromConfig()
     {
+        // General
+        LocaleIndex = _config.Language == "en-US" ? 1 : 0;
+
         // Upload
         ServerUrl = _config.UploadServerUrl;
         UploadEndpoint = _config.UploadEndpoint;

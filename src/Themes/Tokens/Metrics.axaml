@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      圆角随层级递增：控件 8 → 信息片 10 → 导航项 13 → 按钮/功能卡 14 → 内容卡 16 → 页面级 18。
+      间距与版式尺寸按部位命名。GridLength token 必须显式声明类型：
+      DynamicResource 运行期不做类型转换，Double 赋给 RowDefinition / ColumnDefinition 会抛 InvalidCastException。
+    -->
+    <CornerRadius x:Key="GuRadiusSmall">8</CornerRadius>
+    <CornerRadius x:Key="GuRadiusControl">10</CornerRadius>
+    <CornerRadius x:Key="GuRadiusCompact">11</CornerRadius>
+    <CornerRadius x:Key="GuRadiusNavIcon">9</CornerRadius>
+    <CornerRadius x:Key="GuRadiusNavItem">13</CornerRadius>
+    <CornerRadius x:Key="GuRadiusInner">12</CornerRadius>
+    <CornerRadius x:Key="GuRadiusButton">14</CornerRadius>
+    <CornerRadius x:Key="GuRadiusCard">16</CornerRadius>
+    <CornerRadius x:Key="GuRadiusShell">18</CornerRadius>
+    <!-- 滚动条 thumb（Semi 资源键覆盖用） -->
+    <CornerRadius x:Key="GuRadiusScrollBarThumb">4</CornerRadius>
+
+    <Thickness x:Key="GuPageMargin">22,22,22,19</Thickness>
+    <x:Double x:Key="GuPageSpacing">16</x:Double>
+    <Thickness x:Key="GuContentPadding">24,22,24,18</Thickness>
+    <x:Double x:Key="GuContentSpacing">14</x:Double>
+
+    <x:Double x:Key="GuFormFieldHeight">46</x:Double>
+    <x:Double x:Key="GuFormRowSpacing">18</x:Double>
+    <x:Double x:Key="GuFormColumnSpacing">15</x:Double>
+    <x:Double x:Key="GuActionSpacing">10</x:Double>
+    <x:Double x:Key="GuSegmentedRowHeight">40</x:Double>
+
+    <!-- 弹窗规格（照抄 GeneralPack 校准值） -->
+    <x:Double x:Key="GuDialogHeaderHeight">84</x:Double>
+    <x:Double x:Key="GuDialogCloseSize">36</x:Double>
+    <Thickness x:Key="GuDialogHeaderPadding">28,0</Thickness>
+    <Thickness x:Key="GuDialogBodyMargin">32,30</Thickness>
+    <Thickness x:Key="GuDialogFooterPadding">32,18,32,18</Thickness>
+    <x:Double x:Key="GuDialogWidth">760</x:Double>
+
+    <GridLength x:Key="GuSidebarColumn">210</GridLength>
+    <GridLength x:Key="GuHeaderRow">78</GridLength>
+    <GridLength x:Key="GuSegmentedRow">40</GridLength>
+</ResourceDictionary>

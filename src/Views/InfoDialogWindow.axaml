@@ -1,0 +1,63 @@
+<Window x:Class="GeneralUpdate.Tools.Views.InfoDialogWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svc="using:GeneralUpdate.Tools.Services"
+        xmlns:lingua="using:Irihi.Lingua"
+        x:ClassModifier="internal"
+        WindowDecorations="None"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        TransparencyLevelHint="Transparent"
+        TransparencyBackgroundFallback="Transparent"
+        Background="{DynamicResource GuColorDialogMask}">
+
+    <!--
+      信息提示弹窗：与 BuildResultWindow 同一规格（遮罩 + 居中卡片 + 弹窗投影），
+      卡片宽度 420、高度按内容自适应，正文消息可换行。
+    -->
+    <Panel>
+        <Border Width="420" HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="{DynamicResource GuColorSurface}"
+                BorderBrush="{DynamicResource GuColorBorder}" BorderThickness="1"
+                CornerRadius="{DynamicResource GuRadiusShell}"
+                BoxShadow="{DynamicResource GuShadowDialog}">
+            <Grid RowDefinitions="Auto,*,Auto">
+
+                <Border Height="{DynamicResource GuDialogHeaderHeight}"
+                        Padding="{DynamicResource GuDialogHeaderPadding}"
+                        BorderBrush="{DynamicResource GuColorDivider}" BorderThickness="0,0,0,1">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource GuContentSpacing}">
+                        <TextBlock x:Name="TitleText" VerticalAlignment="Center" TextWrapping="Wrap"
+                                   FontSize="{DynamicResource GuFontSizeDialogTitle}"
+                                   FontWeight="{DynamicResource GuFontWeightBold}"
+                                   Foreground="{DynamicResource GuColorText}"/>
+                        <Button Grid.Column="1" Classes="Close" Theme="{StaticResource GuCaptionButton}"
+                                Width="{DynamicResource GuDialogCloseSize}" Height="{DynamicResource GuDialogCloseSize}"
+                                VerticalAlignment="Center" Click="OnCloseClick"
+                                ToolTip.Tip="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Window.Close]}">
+                            <Path Width="14" Height="14" Stretch="None"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.5" StrokeLineCap="Round" Data="M4,4 L12,12 M12,4 L4,12"/>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Margin="{DynamicResource GuDialogBodyMargin}">
+                    <TextBlock x:Name="MessageText" TextWrapping="Wrap"
+                               FontSize="{DynamicResource GuFontSizeBodyLarge}"
+                               Foreground="{DynamicResource GuColorTextSecondary}"/>
+                </Border>
+
+                <Border Grid.Row="2" Padding="{DynamicResource GuDialogFooterPadding}"
+                        BorderBrush="{DynamicResource GuColorDivider}" BorderThickness="0,1,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                Spacing="{DynamicResource GuActionSpacing}">
+                        <Button Theme="{StaticResource GuPrimaryButton}" MinWidth="100" Click="OnCloseClick"
+                                Content="{Translate {x:Static lingua:AppLanguageManager+Keys.Common_Ok}}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Panel>
+</Window>

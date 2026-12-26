@@ -2,7 +2,6 @@ using System;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Layout;
 using GeneralUpdate.Tools.ViewModels;
 using GeneralUpdate.Tools.Views;
 
@@ -10,42 +9,34 @@ namespace GeneralUpdate.Tools.Services;
 
 public static class DialogHelper
 {
+    /// <summary>把弹窗铺满宿主客户区（遮罩 + 居中卡片样式要求遮罩覆盖宿主）。</summary>
+    private static void PositionOverOwner(Window window, Window owner)
+    {
+        window.WindowStartupLocation = WindowStartupLocation.Manual;
+        window.Position = owner.PointToScreen(new Point(0, 0));
+        window.Width = owner.ClientSize.Width;
+        window.Height = owner.ClientSize.Height;
+    }
+
+    private static Window? GetMainWindow()
+        => Application.Current?.ApplicationLifetime as
+            Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime is { } lifetime
+            ? lifetime.MainWindow
+            : null;
+
     public static async Task ShowInfoAsync(string title, string message)
     {
-        var owner = (Application.Current?.ApplicationLifetime as
-            Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.MainWindow;
-
-        var dialog = new Window
-        {
-            Title = title,
-            Width = 420,
-            SizeToContent = SizeToContent.Height,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            CanResize = false
-        };
-
-        var panel = new StackPanel { Margin = new Avalonia.Thickness(20, 16) };
-        panel.Children.Add(new TextBlock { Text = message, TextWrapping = Avalonia.Media.TextWrapping.Wrap });
-        panel.Children.Add(new Button
-        {
-            Content = "OK",
-            HorizontalAlignment = HorizontalAlignment.Right,
-            Margin = new Avalonia.Thickness(0, 16, 0, 0),
-            MinWidth = 80
-        });
-        var tcs = new TaskCompletionSource();
-        ((Button)panel.Children[1]).Click += (_, _) =>
-        {
-            dialog.Close();
-            tcs.TrySetResult();
-        };
-
-        dialog.Content = panel;
+        var owner = GetMainWindow();
+        var dialog = new InfoDialogWindow(title, message);
         if (owner != null)
+        {
+            PositionOverOwner(dialog, owner);
             await dialog.ShowDialog(owner);
+        }
         else
+        {
             dialog.Show();
-        await tcs.Task;
+        }
     }
 
     /// <summary>
@@ -63,8 +54,7 @@ public static class DialogHelper
         Func<IProgress<string>, Task> operation,
         string? outputDirectory = null)
     {
-        var owner = (Application.Current?.ApplicationLifetime as
-            Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+        var owner = GetMainWindow();
         if (owner == null) return;
 
         var vm = new BuildResultWindowViewModel
@@ -74,6 +64,7 @@ public static class DialogHelper
         };
 
         var window = new BuildResultWindow(vm);
+        PositionOverOwner(window, owner);
 
         // Kick off the background operation (don't await yet — show window first)
         var task = vm.RunAsync(operation);

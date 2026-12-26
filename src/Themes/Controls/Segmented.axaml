@@ -1,0 +1,60 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+      分段控件（照抄 maxsoleg Segmented）：BasedOn Semi 的 ButtonRadioGroupListBox，
+      复用其"单选列表框当页签用"的机制（SelectedItem 双向绑定、选中项模板），只改为等宽分段的外观。
+      轨道（GuSegmentedTrack）与列表（GuSegmented）成对使用：
+        <Border Theme="{StaticResource GuSegmentedTrack}">
+            <ListBox Theme="{StaticResource GuSegmented}" ItemsSource=... SelectedItem=... />
+        </Border>
+    -->
+
+    <!-- 分段项：等宽；选中项白底 + 细描边 + 主色文字。
+         选中态不用投影：列表视口按分段项的边界裁剪，投影只会在圆角处残留黑点 -->
+    <ControlTheme x:Key="GuSegmentedItem" TargetType="ListBoxItem" BasedOn="{StaticResource ButtonRadioGroupListBoxItem}">
+        <Setter Property="MinHeight" Value="32" />
+        <!-- Semi 的分段项写死 2px 外边距；间距由轨道的内边距统一控制，这里归零 -->
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="FontWeight" Value="{DynamicResource GuFontWeightMedium}" />
+        <Setter Property="FontSize" Value="{DynamicResource GuFontSizeBodyLarge}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource GuRadiusSmall}" />
+        <Setter Property="Foreground" Value="{DynamicResource GuColorTextQuaternary}" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource GuColorPrimaryTint}" />
+        </Style>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{DynamicResource GuColorSurface}" />
+            <Setter Property="Foreground" Value="{DynamicResource GuColorPrimary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource GuColorBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="^:selected:pointerover">
+            <Setter Property="Background" Value="{DynamicResource GuColorSurface}" />
+            <Setter Property="Foreground" Value="{DynamicResource GuColorPrimary}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- 分段列表：透明底；各项排成一行且等宽 -->
+    <ControlTheme x:Key="GuSegmented" TargetType="ListBox" BasedOn="{StaticResource ButtonRadioGroupListBox}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="ItemContainerTheme" Value="{StaticResource GuSegmentedItem}" />
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <UniformGrid Rows="1" />
+            </ItemsPanelTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- 分段轨道：灰蓝底、圆角 11、内边距 4（轨道高 = 分段项高 32 + 上下各 4） -->
+    <ControlTheme x:Key="GuSegmentedTrack" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource GuColorSurfaceMuted}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource GuRadiusCompact}" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="MinHeight" Value="40" />
+    </ControlTheme>
+</ResourceDictionary>

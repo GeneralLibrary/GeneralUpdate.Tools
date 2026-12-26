@@ -1,87 +1,150 @@
-<u:UrsaWindow xmlns="https://github.com/avaloniaui"
-              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-              xmlns:u="https://irihi.tech/ursa"
-              xmlns:vm="using:GeneralUpdate.Tools.ViewModels"
-              xmlns:svc="using:GeneralUpdate.Tools.Services"
-              xmlns:lingua="using:Irihi.Lingua"
-              x:Class="GeneralUpdate.Tools.Views.MainWindow"
-              x:Name="MainWin"
-              x:DataType="vm:MainWindowViewModel"
-              Title="{Translate {x:Static lingua:AppLanguageManager+Keys.App_Title}}"
-              Icon="avares://GeneralUpdate.Tools/Assets/generalupdate-tools.ico"
-              Width="960" Height="640" MinWidth="780" MinHeight="540"
-              WindowStartupLocation="CenterScreen"
-              IsTitleBarVisible="False"
-              IsMinimizeButtonVisible="False"
-              IsRestoreButtonVisible="False"
-              IsCloseButtonVisible="False">
-    <DockPanel>
-        <!-- Left Sidebar -->
-        <Border DockPanel.Dock="Left" Width="200" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
-            <Grid RowDefinitions="Auto,*,Auto">
-                <!-- Title (also serves as a drag handle) -->
-                <Border Grid.Row="0" Padding="18,20,18,12"
-                        WindowDecorationProperties.ElementRole="TitleBar">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[App.Title]}"
-                               FontSize="16" FontWeight="Bold"/>
+<Window x:Class="GeneralUpdate.Tools.Views.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GeneralUpdate.Tools.ViewModels"
+        xmlns:svc="using:GeneralUpdate.Tools.Services"
+        xmlns:conv="using:GeneralUpdate.Tools.Converters"
+        xmlns:lingua="using:Irihi.Lingua"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Translate {x:Static lingua:AppLanguageManager+Keys.App_Title}}"
+        Icon="avares://GeneralUpdate.Tools/Assets/generalupdate-tools.ico"
+        Width="1280" Height="820" MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        WindowDecorations="None"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        TransparencyLevelHint="Transparent"
+        TransparencyBackgroundFallback="Transparent"
+        Background="Transparent">
+
+    <!--
+      自绘窗体（照抄 GeneralPack）：透明窗口内由 RootFrame 绘制整块圆角面板与窗体投影，
+      阴影画在边界之外，四周留白 24 ≥ 偏移+模糊。最大化时由 code-behind 收起留白、圆角与阴影。
+    -->
+    <Grid x:Name="RootChrome" Margin="24">
+        <Border x:Name="RootFrame"
+                Background="{DynamicResource GuColorPageBackground}"
+                CornerRadius="{DynamicResource GuRadiusShell}"
+                BoxShadow="{DynamicResource GuShadowWindow}"
+                Padding="6">
+            <Grid x:Name="Root" Margin="16"
+                  ColumnSpacing="{DynamicResource GuPageSpacing}"
+                  RowSpacing="{DynamicResource GuPageSpacing}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{DynamicResource GuSidebarColumn}" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="{DynamicResource GuHeaderRow}" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- 页头：Logo 底框 + 标题块；中央空白区为拖动热区（拖动移动、双击最大化） -->
+                <Border Grid.ColumnSpan="2" Theme="{StaticResource GuShellCard}">
+                    <Grid Margin="26,0" ColumnDefinitions="Auto,*,Auto">
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <Border Classes="BrandGlyph">
+                                <TextBlock Classes="BrandGlyphText" Text="T"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Spacing="1">
+                                <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[App.Title]}"
+                                           FontSize="{DynamicResource GuFontSizeSubtitle}"
+                                           FontWeight="{DynamicResource GuFontWeightMedium}"
+                                           Foreground="{DynamicResource GuColorText}"/>
+                                <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[App.Subtitle]}"
+                                           Classes="FooterNote"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Grid.Column="1" Background="Transparent"
+                                PointerPressed="OnTitleBarPointerPressed"
+                                DoubleTapped="OnTitleBarDoubleTapped"/>
+
+                        <!-- 页头右侧：版本胶囊 + 分隔线 + 自绘三键 -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="12">
+                            <Border Theme="{StaticResource GuChip}"
+                                    CornerRadius="9999" Padding="14,8" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                    <Ellipse Width="9" Height="9" VerticalAlignment="Center"
+                                             Fill="{DynamicResource GuColorSuccess}"/>
+                                    <TextBlock Text="{Binding Version, StringFormat='v{0}'}"
+                                               Classes="FooterNote" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Width="1" Height="30" Background="{DynamicResource GuColorDivider}" Margin="0,0,2,0"/>
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <Button Theme="{StaticResource GuCaptionButton}" Click="OnMinimizeClick"
+                                        ToolTip.Tip="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Window.Minimize]}">
+                                    <Path Width="16" Height="16" Stretch="None"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.5" Data="M3,9 H13"/>
+                                </Button>
+                                <Button Theme="{StaticResource GuCaptionButton}" Click="OnMaximizeRestoreClick"
+                                        ToolTip.Tip="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Window.Maximize]}">
+                                    <Panel>
+                                        <Path Width="16" Height="16" Stretch="None" x:Name="MaximizeIcon"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                              StrokeThickness="1.5" Data="M3.5,4.5 H12.5 V13.5 H3.5 Z"/>
+                                        <Path Width="16" Height="16" Stretch="None" x:Name="RestoreIcon" IsVisible="False"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                              StrokeThickness="1.5" Data="M5.5,6.5 H10.5 V11.5 H5.5 Z M6.5,6.5 V4 H11.5 V9"/>
+                                    </Panel>
+                                </Button>
+                                <Button Classes="Close" Theme="{StaticResource GuCaptionButton}" Click="OnCloseClick"
+                                        ToolTip.Tip="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Window.Close]}">
+                                    <Path Width="16" Height="16" Stretch="None"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.5" Data="M4,4 L12,12 M12,4 L4,12"/>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
                 </Border>
 
-                <!-- Nav Items -->
-                <ItemsControl Grid.Row="1" ItemsSource="{Binding NavItems}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:NavItem">
-                            <Button Command="{Binding ElementName=MainWin, Path=DataContext.NavigateCommand}"
-                                    CommandParameter="{Binding}"
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Left"
-                                    Padding="18,10"
-                                    Margin="0"
-                                    Background="Transparent"
-                                    BorderThickness="0">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <TextBlock Text="{Binding Icon}" FontSize="16"/>
-                                    <TextBlock Text="{Binding Title}" FontSize="13"
-                                               VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                <!-- 侧栏卡片 -->
+                <Border Grid.Row="1" Theme="{StaticResource GuShellCard}" Padding="14,23,14,15">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Classes="SectionCaption"
+                                   Margin="13,0,0,14"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[App.ConsoleCaption]}"/>
 
-                <!-- Bottom controls: theme + locale -->
-                <StackPanel Grid.Row="2" Orientation="Horizontal"
-                            HorizontalAlignment="Center" Spacing="0" Margin="4,8">
-                    <!-- Theme toggle -->
-                    <Button Command="{Binding ToggleThemeCommand}"
-                            Background="Transparent" BorderThickness="0"
-                            MinWidth="44" Height="36" Padding="4,0"
-                            ToolTip.Tip="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Theme.Toggle]}">
-                        <TextBlock Text="{Binding ThemeLabel}" FontSize="14" FontWeight="Medium"
-                                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                    </Button>
+                <!-- 导航：ListBox + SelectedItem 双向绑定，切页只由 SelectedNavItem 的 setter 触发；
+                     内容层名称 NavIconBox / NavIcon 与文字类 NavText 由主题库 Styles/Nav.axaml 随选中态变色 -->
+                        <ListBox Name="NavList"
+                                 Theme="{StaticResource GuNavList}"
+                                 ItemsSource="{Binding NavItems}"
+                                 SelectedItem="{Binding SelectedNavItem}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:NavItem">
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal" Spacing="13">
+                                            <Border Width="30" Height="30" Name="NavIconBox"
+                                                    CornerRadius="{DynamicResource GuRadiusNavIcon}"
+                                                    Background="{DynamicResource GuColorSurface}"
+                                                    VerticalAlignment="Center">
+                                                <Path Name="NavIcon"
+                                                      Width="20" Height="20" Stretch="None"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                      StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"
+                                                      Data="{Binding Icon, Converter={x:Static conv:GeometryConverter.Instance}}"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding Title}" Classes="NavText" VerticalAlignment="Center"
+                                                       FontSize="{DynamicResource GuFontSizeBody}"
+                                                       Foreground="{DynamicResource GuColorTextSecondary}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
 
-                    <!-- Locale toggle -->
-                    <Button Command="{Binding ToggleLocaleCommand}"
-                            Background="Transparent" BorderThickness="0"
-                            MinWidth="44" Height="36" Padding="4,0"
-                            ToolTip.Tip="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Locale.Toggle]}">
-                        <TextBlock Text="{Binding LocaleLabel}" FontSize="14" FontWeight="Medium"
-                                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                    </Button>
-                </StackPanel>
+                <!-- 内容卡片 -->
+                <Border Grid.Row="1" Grid.Column="1" Theme="{StaticResource GuShellCard}">
+                    <ContentControl Content="{Binding CurrentPage}" Margin="22"
+                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                </Border>
             </Grid>
         </Border>
-
-        <!-- Content Area -->
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="32"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <!-- Drag handle bar at the top of the content area -->
-            <Panel Grid.Row="0" Background="Transparent"
-                   WindowDecorationProperties.ElementRole="TitleBar"/>
-            <ContentControl Grid.Row="1" Content="{Binding CurrentPage}"/>
-        </Grid>
-    </DockPanel>
-</u:UrsaWindow>
+    </Grid>
+</Window>

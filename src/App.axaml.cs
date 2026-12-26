@@ -34,11 +34,6 @@ public partial class App : Application
             // Initialize configuration (synchronous path for startup reliability)
             var config = LoadConfigSafe();
 
-            // Apply saved theme
-            RequestedThemeVariant = config.Theme == "Dark"
-                ? Avalonia.Styling.ThemeVariant.Dark
-                : Avalonia.Styling.ThemeVariant.Light;
-
             // Apply saved locale
             Services.LocalizationService.Instance.Locale = config.Language;
 

@@ -1,0 +1,70 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+      表单与列表辅助样式类（maxsoleg Forms 的精简版，本工具无弹窗故不搬 Dialog 部分）：
+      表单行高 46（GuFormFieldHeight），标签 16 号 / Tertiary、垂直居中，标签与输入间距 15
+      （GuFormColumnSpacing），行间距 18（GuFormRowSpacing）。
+    -->
+    <Style Selector="TextBlock.FormLabel">
+        <Setter Property="FontSize" Value="{DynamicResource GuFontSizeBodyLarge}" />
+        <Setter Property="Foreground" Value="{DynamicResource GuColorTextTertiary}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- 卡片内的辅助说明文字 -->
+    <Style Selector="TextBlock.Hint">
+        <Setter Property="FontSize" Value="{DynamicResource GuFontSizeCaption}" />
+        <Setter Property="Foreground" Value="{DynamicResource GuColorTextTertiary}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- 卡片头标记点（maxsoleg 卡头特征：蓝点 + 标题） -->
+    <Style Selector="Ellipse.SectionMarker">
+        <Setter Property="Width" Value="6" />
+        <Setter Property="Height" Value="6" />
+        <Setter Property="Fill" Value="{DynamicResource GuColorPrimary}" />
+    </Style>
+
+    <!-- 列表行容器：悬停浅底（OSS 配置列表、Extension 自定义属性共用） -->
+    <Style Selector="Border.ListRow">
+        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="CornerRadius" Value="{DynamicResource GuRadiusSmall}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.12" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.ListRow:pointerover">
+        <Setter Property="Background" Value="{DynamicResource GuColorSurfaceSubtle}" />
+    </Style>
+
+    <!-- 列表行删除按钮：小图标钮，悬停转危险色（Extension 自定义属性、OSS 配置列表共用） -->
+    <Style Selector="Button.RemoveButton">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="CornerRadius" Value="{DynamicResource GuRadiusSmall}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.RemoveButton /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.RemoveButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource GuColorCloseButton}" />
+    </Style>
+    <Style Selector="Button.RemoveButton Path.removeIcon">
+        <Setter Property="Width" Value="12" />
+        <Setter Property="Height" Value="12" />
+        <Setter Property="Stretch" Value="None" />
+        <Setter Property="Stroke" Value="{DynamicResource GuColorTextQuaternary}" />
+        <Setter Property="StrokeThickness" Value="1.5" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+    </Style>
+    <Style Selector="Button.RemoveButton:pointerover Path.removeIcon">
+        <Setter Property="Stroke" Value="{DynamicResource GuColorDanger}" />
+    </Style>
+</Styles>

@@ -4,137 +4,191 @@
              xmlns:svc="using:GeneralUpdate.Tools.Services"
              x:Class="GeneralUpdate.Tools.Views.SettingsView"
              x:DataType="vm:SettingsViewModel">
-
-    <UserControl.Resources>
-        <!-- Resources available if needed -->
-    </UserControl.Resources>
-
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="16" Margin="24,20">
+        <StackPanel 
+                    Spacing="{DynamicResource GuPageSpacing}">
 
-            <!-- ═══════════════════════════════════════════════ -->
-            <!-- Upload Settings                                  -->
-            <!-- ═══════════════════════════════════════════════ -->
-            <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="8" Padding="20">
-                <StackPanel Spacing="12">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.UploadSection]}"
-                               FontSize="15" FontWeight="SemiBold"/>
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.UploadDesc]}"
-                               FontSize="12" Opacity="0.7" TextWrapping="Wrap"/>
+            <!-- 页头 -->
+            <StackPanel Spacing="4">
+                <TextBlock Classes="PageEyebrow" Text="PREFERENCES"/>
+                <TextBlock Classes="PageTitle"
+                           Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Title]}"/>
+                <TextBlock Classes="PageDescription"
+                           Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Desc]}"/>
+            </StackPanel>
 
-                    <!-- Server URL -->
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.ServerUrl]}"
-                                   FontSize="12"/>
-                        <TextBox Text="{Binding ServerUrl}" PlaceholderText="https://update.example.com"/>
+            <!-- 通用设置（语言切换，即时生效） -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse Classes="SectionMarker"/>
+                        <TextBlock Classes="SectionTitle"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.GeneralSection]}"/>
                     </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Language]}"/>
+                        <Border Grid.Column="1" Theme="{StaticResource GuSegmentedTrack}"
+                                MaxWidth="220" HorizontalAlignment="Left">
+                            <ListBox Theme="{StaticResource GuSegmented}" SelectedIndex="{Binding LocaleIndex}">
+                                <ListBoxItem Theme="{StaticResource GuSegmentedItem}" Content="中文"/>
+                                <ListBoxItem Theme="{StaticResource GuSegmentedItem}" Content="English"/>
+                            </ListBox>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
 
-                    <!-- Upload Endpoint -->
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.UploadEndpoint]}"
-                                   FontSize="12"/>
-                        <TextBox Text="{Binding UploadEndpoint}" PlaceholderText="/api/v1/packages/upload"/>
-                    </StackPanel>
-
-                    <!-- Timeout + Retry in a row -->
-                    <StackPanel Orientation="Horizontal" Spacing="16">
-                        <StackPanel Spacing="4" Width="160">
-                            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Timeout]}"
-                                       FontSize="12"/>
-                            <TextBox Text="{Binding TimeoutSeconds}" Width="120"/>
-                        </StackPanel>
-                        <StackPanel Spacing="4" Width="160">
-                            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.RetryCount]}"
-                                       FontSize="12"/>
-                            <TextBox Text="{Binding RetryCount}" Width="80"/>
-                        </StackPanel>
-                    </StackPanel>
-
+            <!-- 上传服务器配置 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.UploadSection]}"/>
+                           </StackPanel>
+                    <TextBlock Classes="Hint" TextWrapping="Wrap"
+                               Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.UploadDesc]}"/>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.ServerUrl]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding ServerUrl}" PlaceholderText="https://update.example.com"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.UploadEndpoint]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding UploadEndpoint}" PlaceholderText="/api/v1/packages/upload"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,160,Auto,160"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Timeout]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding TimeoutSeconds}"/>
+                        <TextBlock Grid.Column="2" Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.RetryCount]}"/>
+                        <TextBox Grid.Column="3" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding RetryCount}"/>
+                    </Grid>
                     <CheckBox IsChecked="{Binding AutoUploadEnabled}"
                               Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.AutoUpload]}"/>
-
-                    <!-- Test Connection -->
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button Command="{Binding TestConnectionCommand}"
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <Button Theme="{StaticResource GuSecondaryButton}" MaxWidth="200" HorizontalAlignment="Left"
+                                Command="{Binding TestConnectionCommand}"
                                 Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.TestConnection]}"
-                                IsEnabled="{Binding !IsTesting}" MinWidth="140"/>
-                        <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" FontSize="12"/>
+                                IsEnabled="{Binding !IsTesting}"/>
+                        <TextBlock Grid.Column="2" Classes="Hint" VerticalAlignment="Center"
+                                   Text="{Binding StatusMessage}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 身份认证 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.AuthSection]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.AuthScheme]}"/>
+                        <ComboBox Theme="{StaticResource GuComboBox}" Grid.Column="1" MinWidth="220" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                  ItemsSource="{Binding AuthSchemes}"
+                                  SelectedIndex="{Binding SelectedAuthScheme}"/>
+                    </Grid>
+
+                    <!-- Basic Auth（SelectedAuthScheme == 1） -->
+                    <StackPanel Spacing="{DynamicResource GuFormRowSpacing}" IsVisible="{Binding IsBasicAuthVisible}">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                              MinHeight="{DynamicResource GuFormFieldHeight}">
+                            <TextBlock Classes="FormLabel"
+                                       Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Username]}"/>
+                            <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                     MaxWidth="400" HorizontalAlignment="Left"
+                                     Text="{Binding AuthUsername}"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                              MinHeight="{DynamicResource GuFormFieldHeight}">
+                            <TextBlock Classes="FormLabel"
+                                       Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Password]}"/>
+                            <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                     MaxWidth="400" HorizontalAlignment="Left"
+                                     Text="{Binding AuthPassword}" PasswordChar="*"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Bearer Token（SelectedAuthScheme == 2） -->
+                    <StackPanel Spacing="{DynamicResource GuFormRowSpacing}" IsVisible="{Binding IsBearerTokenVisible}">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                              MinHeight="{DynamicResource GuFormFieldHeight}">
+                            <TextBlock Classes="FormLabel"
+                                       Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Token]}"/>
+                            <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                     MaxWidth="500" HorizontalAlignment="Left"
+                                     Text="{Binding AuthToken}"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                              MinHeight="{DynamicResource GuFormFieldHeight}">
+                            <TextBlock Classes="FormLabel"
+                                       Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.LoginUrl]}"/>
+                            <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                     MaxWidth="500" HorizontalAlignment="Left"
+                                     Text="{Binding LoginUrl}" PlaceholderText="https://auth.example.com/login"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- API Key（SelectedAuthScheme == 3） -->
+                    <StackPanel Spacing="{DynamicResource GuFormRowSpacing}" IsVisible="{Binding IsApiKeyVisible}">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                              MinHeight="{DynamicResource GuFormFieldHeight}">
+                            <TextBlock Classes="FormLabel"
+                                       Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.ApiKeyHeader]}"/>
+                            <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                     MaxWidth="400" HorizontalAlignment="Left"
+                                     Text="{Binding ApiKeyHeaderName}"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                              MinHeight="{DynamicResource GuFormFieldHeight}">
+                            <TextBlock Classes="FormLabel"
+                                       Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.ApiKey]}"/>
+                            <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                     MaxWidth="500" HorizontalAlignment="Left"
+                                     Text="{Binding ApiKey}" PasswordChar="*"/>
+                        </Grid>
                     </StackPanel>
                 </StackPanel>
             </Border>
 
-            <!-- ═══════════════════════════════════════════════ -->
-            <!-- Authentication Settings                         -->
-            <!-- ═══════════════════════════════════════════════ -->
-            <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="8" Padding="20">
-                <StackPanel Spacing="12">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.AuthSection]}"
-                               FontSize="15" FontWeight="SemiBold"/>
-
-                    <!-- Auth Scheme -->
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.AuthScheme]}"
-                                   FontSize="12"/>
-                        <ComboBox ItemsSource="{Binding AuthSchemes}"
-                                  SelectedIndex="{Binding SelectedAuthScheme}"
-                                  MinWidth="200" HorizontalAlignment="Left"/>
-                    </StackPanel>
-
-                    <!-- Basic Auth fields (visible when SelectedAuthScheme == 1) -->
-                    <StackPanel Spacing="8" IsVisible="{Binding IsBasicAuthVisible}">
-                        <StackPanel Spacing="4">
-                            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Username]}"
-                                       FontSize="12"/>
-                            <TextBox Text="{Binding AuthUsername}" Width="300" HorizontalAlignment="Left"/>
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Password]}"
-                                       FontSize="12"/>
-                            <TextBox Text="{Binding AuthPassword}" PasswordChar="*" Width="300" HorizontalAlignment="Left"/>
-                        </StackPanel>
-                    </StackPanel>
-
-                    <!-- Bearer Token fields (visible when SelectedAuthScheme == 2) -->
-                    <StackPanel Spacing="8" IsVisible="{Binding IsBearerTokenVisible}">
-                        <StackPanel Spacing="4">
-                            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Token]}"
-                                       FontSize="12"/>
-                            <TextBox Text="{Binding AuthToken}" Width="400" HorizontalAlignment="Left"/>
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.LoginUrl]}"
-                                       FontSize="12"/>
-                            <TextBox Text="{Binding LoginUrl}" PlaceholderText="https://auth.example.com/login" Width="400" HorizontalAlignment="Left"/>
-                        </StackPanel>
-                    </StackPanel>
-
-                    <!-- API Key fields (visible when SelectedAuthScheme == 3) -->
-                    <StackPanel Spacing="8" IsVisible="{Binding IsApiKeyVisible}">
-                        <StackPanel Spacing="4">
-                            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.ApiKeyHeader]}"
-                                       FontSize="12"/>
-                            <TextBox Text="{Binding ApiKeyHeaderName}" Width="200" HorizontalAlignment="Left"/>
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.ApiKey]}"
-                                       FontSize="12"/>
-                            <TextBox Text="{Binding ApiKey}" PasswordChar="*" Width="400" HorizontalAlignment="Left"/>
-                        </StackPanel>
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-
-            <!-- ═══════════════════════════════════════════════ -->
-            <!-- Feature Switches                                -->
-            <!-- ═══════════════════════════════════════════════ -->
-            <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="8" Padding="20">
-                <StackPanel Spacing="12">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.FeatureSection]}"
-                               FontSize="15" FontWeight="SemiBold"/>
-
+            <!-- 功能开关 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.FeatureSection]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
                     <CheckBox IsChecked="{Binding EncryptionScanEnabled}"
                               Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.EncryptionScan]}"/>
                     <CheckBox IsChecked="{Binding AutoValidateSemver}"
@@ -144,20 +198,20 @@
                 </StackPanel>
             </Border>
 
-            <!-- ═══════════════════════════════════════════════ -->
-            <!-- Actions                                         -->
-            <!-- ═══════════════════════════════════════════════ -->
-            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
-                <Button Command="{Binding ResetToDefaultsCommand}"
+            <!-- 操作区 -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        Spacing="{DynamicResource GuActionSpacing}">
+                <Button Theme="{StaticResource GuSecondaryButton}" MinWidth="120"
+                        Command="{Binding ResetToDefaultsCommand}"
                         Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Reset]}"/>
-                <Button Command="{Binding SaveCommand}"
-                        Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Save]}"
-                        MinWidth="100"/>
+                <Button Theme="{StaticResource GuPrimaryButton}" MinWidth="120"
+                        Command="{Binding SaveCommand}"
+                        Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Settings.Save]}"/>
             </StackPanel>
 
-            <!-- Status -->
-            <TextBlock Text="{Binding StatusMessage}" FontSize="12" Opacity="0.7"/>
-
+            <!-- 状态 -->
+            <TextBlock Classes="Hint" HorizontalAlignment="Right"
+                       Text="{Binding StatusMessage}"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

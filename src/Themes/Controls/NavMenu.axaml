@@ -1,0 +1,89 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+      侧栏导航（照抄 GeneralPack NavMenu）：沿用 ListBox 的 SelectedItem 绑定逻辑，模板改为设计稿外观
+      ——菜单项高 52、圆角 13、项间距 7；未选中 SurfaceMuted 浅底，选中 = 主色实底 + 主色光晕。
+      图标底框（30×30 r9）、线性图标与文字在 ItemTemplate 内容层，通过 Styles/Nav.axaml 的
+      后代选择器随选中态变色（内容层名称 NavIconBox / NavIcon，文字类 NavText）。
+
+      GeneralPack 实测经验：
+      1) 模板根容器用 Grid 不用 Panel（Panel 不拉伸子元素，背景 Border 会收缩成内容宽）；
+      2) 状态背景写在控件根 Background 上、模板 Border 用 TemplateBinding（伪类直接换根属性即可）；
+      3) /template/ 部件样式必须嵌套在伪类样式内（ControlTheme 直连的不带伪类的 /template/ 子样式不生效）。
+    -->
+
+    <ControlTheme x:Key="GuNavItem" TargetType="ListBoxItem">
+        <!-- 光晕向外扩散：容器必须不裁剪（ListBoxItem 默认 clip=True） -->
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Background" Value="{DynamicResource GuColorSurfaceMuted}" />
+        <Setter Property="Foreground" Value="{DynamicResource GuColorTextSecondary}" />
+        <Setter Property="MinHeight" Value="52" />
+        <!-- 项间距 10：容纳收窄后选中光晕的向下延伸（偏移 3 + 模糊 7），
+             否则相邻项的不透明浅灰底会把光晕遮挡成贴边直线 -->
+        <Setter Property="Margin" Value="0,0,0,10" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <Border Name="PART_Border"
+                            MinHeight="{TemplateBinding MinHeight}"
+                            Padding="13,0"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{DynamicResource GuRadiusNavItem}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Stretch"
+                                          HorizontalContentAlignment="Left" />
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource GuColorSurfaceSubtle}" />
+            <Setter Property="Foreground" Value="{DynamicResource GuColorText}" />
+        </Style>
+
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{DynamicResource GuColorPrimary}" />
+            <Setter Property="Foreground" Value="{DynamicResource GuColorTextOnPrimary}" />
+            <!-- NavMenuItem 不是 TemplatedControl 没有阴影属性，光晕画在模板卡片边上 -->
+            <Style Selector="^ /template/ Border#PART_Border">
+                <Setter Property="BoxShadow" Value="{DynamicResource GuShadowPrimaryGlow}" />
+            </Style>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource GuColorPrimaryHover}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+    <!-- 菜单容器：透明无边框，间距与滚动交给宿主卡片。
+         ClipToBounds 必须显式关闭：实测（可视树 dump）ListBox 默认被置为 clip=True，
+         会按列表边界裁掉首项光晕的顶部 -->
+    <ControlTheme x:Key="GuNavList" TargetType="ListBox">
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="4,8,4,4" />
+        <Setter Property="ItemContainerTheme" Value="{StaticResource GuNavItem}" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="ListBox">
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <ItemsPresenter Margin="{TemplateBinding Padding}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

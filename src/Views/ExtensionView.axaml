@@ -6,75 +6,145 @@
              x:Name="ExtRoot"
              x:DataType="vm:ExtensionViewModel">
     <ScrollViewer>
-        <StackPanel Margin="28,24" Spacing="14">
-            <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Title]}"
-                       FontSize="20" FontWeight="Bold"/>
+        <StackPanel 
+                    Spacing="{DynamicResource GuPageSpacing}">
 
-            <Border Padding="16" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.BasicInfo]}" FontSize="14" FontWeight="SemiBold"/>
-                    <Grid ColumnDefinitions="Auto,*,Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Name]}" VerticalAlignment="Center"/>
-                        <TextBox Grid.Column="1" Text="{Binding Config.Name}" PlaceholderText="MyExtension" Margin="8,0,16,0"/>
-                        <TextBlock Grid.Column="2" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Version]}" VerticalAlignment="Center"/>
-                        <TextBox Grid.Column="3" Text="{Binding Config.Version}" PlaceholderText="1.0.0 (semver)" Margin="8,0"/>
+            <!-- 页头 -->
+            <StackPanel Spacing="4">
+                <TextBlock Classes="PageEyebrow" Text="EXTENSION PACKAGE"/>
+                <TextBlock Classes="PageTitle"
+                           Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Title]}"/>
+                <TextBlock Classes="PageDescription"
+                           Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Desc]}"/>
+            </StackPanel>
+
+            <!-- 基本信息 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.BasicInfo]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="Auto,*,Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Name]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Config.Name}" PlaceholderText="MyExtension"/>
+                        <TextBlock Grid.Column="2" Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Version]}"/>
+                        <TextBox Grid.Column="3" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Config.Version}" PlaceholderText="1.0.0 (semver)"/>
                     </Grid>
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Description]}"/>
-                    <TextBox Text="{Binding Config.Description}" PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.DescPlaceholder]}"
-                             Height="50" AcceptsReturn="True"/>
-                    <Grid ColumnDefinitions="Auto,*,Auto,*">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Publisher]}" VerticalAlignment="Center"/>
-                        <TextBox Grid.Column="1" Text="{Binding Config.Publisher}" Margin="8,0,16,0"/>
-                        <TextBlock Grid.Column="2" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.License]}" VerticalAlignment="Center"/>
-                        <TextBox Grid.Column="3" Text="{Binding Config.License}"
-                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.LicensePlaceholder]}" Margin="8,0"/>
+                    <Grid ColumnDefinitions="Auto,*,Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Publisher]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Config.Publisher}"/>
+                        <TextBlock Grid.Column="2" Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.License]}"/>
+                        <TextBox Grid.Column="3" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Config.License}"
+                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.LicensePlaceholder]}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Description]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Config.Description}" AcceptsReturn="True" MinHeight="70" TextWrapping="Wrap"
+                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.DescPlaceholder]}"/>
                     </Grid>
                 </StackPanel>
             </Border>
 
-            <Border Padding="16" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Paths]}" FontSize="14" FontWeight="SemiBold"/>
-                    <Grid ColumnDefinitions="Auto,*,Auto">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.ExtDir]}" VerticalAlignment="Center" Width="75"/>
-                        <TextBox Grid.Column="1" Text="{Binding Config.ExtensionDirectory}" IsReadOnly="True" Margin="8,0"/>
-                        <Button Grid.Column="2" Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.Select]}" Command="{Binding SelectExtCommand}" MinWidth="70"/>
+            <!-- 路径 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Paths]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.ExtDir]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Config.ExtensionDirectory}" IsReadOnly="True"/>
+                        <Button Grid.Column="2" Theme="{StaticResource GuSecondaryCompactButton}" VerticalAlignment="Center"
+                                Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.Select]}"
+                                Command="{Binding SelectExtCommand}"/>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*,Auto">
-                        <TextBlock Grid.Column="0" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.ExportDir]}" VerticalAlignment="Center" Width="75"/>
-                        <TextBox Grid.Column="1" Text="{Binding Config.ExportPath}" IsReadOnly="True" Margin="8,0"/>
-                        <Button Grid.Column="2" Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.Select]}" Command="{Binding SelectExportCommand}" MinWidth="70"/>
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBlock Classes="FormLabel"
+                                   Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.ExportDir]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding Config.ExportPath}" IsReadOnly="True"/>
+                        <Button Grid.Column="2" Theme="{StaticResource GuSecondaryCompactButton}" VerticalAlignment="Center"
+                                Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Patch.Select]}"
+                                Command="{Binding SelectExportCommand}"/>
                     </Grid>
                 </StackPanel>
             </Border>
 
-            <Border Padding="16" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.CustomProps]}" FontSize="14" FontWeight="SemiBold"/>
-                    <Grid ColumnDefinitions="*,*,Auto">
-                        <TextBox Grid.Column="0" Text="{Binding NewPropKey}" PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Key]}" Margin="0,0,8,0"/>
-                        <TextBox Grid.Column="1" Text="{Binding NewPropValue}" PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Value]}" Margin="0,0,8,0"/>
-                        <Button Grid.Column="2" Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.AddProp]}" Command="{Binding AddPropCommand}" MinWidth="60"/>
+            <!-- 自定义属性 -->
+            <Border Theme="{StaticResource GuCard}" Padding="{DynamicResource GuContentPadding}">
+                <StackPanel Spacing="{DynamicResource GuFormRowSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                               <Ellipse Classes="SectionMarker"/>
+                               <TextBlock Classes="SectionTitle" Text="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.CustomProps]}"/>
+                           </StackPanel>
+                    <Border Theme="{StaticResource GuDivider}"/>
+                    <Grid ColumnDefinitions="*,*,Auto"
+                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                          MinHeight="{DynamicResource GuFormFieldHeight}">
+                        <TextBox Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding NewPropKey}"
+                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Key]}"/>
+                        <TextBox Grid.Column="1" Theme="{StaticResource GuInputBox}" VerticalAlignment="Center"
+                                 Text="{Binding NewPropValue}"
+                                 PlaceholderText="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Value]}"/>
+                        <Button Grid.Column="2" Theme="{StaticResource GuSecondaryCompactButton}" VerticalAlignment="Center"
+                                Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.AddProp]}"
+                                Command="{Binding AddPropCommand}"/>
                     </Grid>
                     <ItemsControl ItemsSource="{Binding CustomProps}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:CustomPropModel">
-                                <Grid ColumnDefinitions="*,*,Auto">
-                                    <TextBlock Grid.Column="0" Text="{Binding Key}"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding Value}"/>
-                                    <Button Grid.Column="2" Content="✕"
-                                            Command="{Binding ElementName=ExtRoot, Path=DataContext.RemovePropCommand}"
-                                            CommandParameter="{Binding}"/>
-                                </Grid>
+                                <Border Classes="ListRow" Margin="0,0,0,2">
+                                    <Grid ColumnDefinitions="*,*,Auto"
+                                          ColumnSpacing="{DynamicResource GuFormColumnSpacing}"
+                                          MinHeight="40">
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding Key}"/>
+                                        <TextBlock Grid.Column="1" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource GuColorTextSecondary}"
+                                                   Text="{Binding Value}"/>
+                                        <Button Grid.Column="2" Classes="RemoveButton"
+                                                Command="{Binding ElementName=ExtRoot, Path=DataContext.RemovePropCommand}"
+                                                CommandParameter="{Binding}">
+                                            <Path Classes="removeIcon" Data="M6 6 L12 12 M12 6 L6 12"/>
+                                        </Button>
+                                    </Grid>
+                                </Border>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </StackPanel>
             </Border>
 
-            <Button Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Generate]}"
-                    Command="{Binding GenerateCommand}" IsEnabled="{Binding !IsBuilding}"
-                    Height="40" FontSize="14" HorizontalAlignment="Stretch"/>
+            <!-- 主操作 -->
+            <Button Theme="{StaticResource GuPrimaryButton}"
+                    Content="{Binding Source={x:Static svc:LocalizationService.Instance}, Path=[Ext.Generate]}"
+                    Command="{Binding GenerateCommand}"
+                    IsEnabled="{Binding !IsBuilding}"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>
